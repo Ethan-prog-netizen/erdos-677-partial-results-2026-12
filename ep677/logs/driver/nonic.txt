@@ -1,0 +1,10 @@
+
+== Archive integrity ==
+All file hashes match
+
+== Generate and check a fresh nonic certificate ==
+field, signature, power bases, repeated factors, Minkowski bound PASS
+15497 rational primes, generators by residue degree {1: 15349, 2: 64, 3: 8, 4: 4}
+15425 principal prime ideals, no class-number assumption PASS
+PASS: --nonic. This checks the specified evidence, not the general conjecture.
+wall 20.29 cpu 20.00 rss 82440

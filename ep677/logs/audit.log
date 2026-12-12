@@ -1,0 +1,65 @@
+mpmath.iv.dps 100
+reduction 1 distinct sample defects 1
+reduction 2 distinct sample defects 1
+reduction 3 distinct sample defects 2
+reduction 4 distinct sample defects 2
+reduction 5 distinct sample defects 6
+reduction 6 distinct sample defects 4
+reduction 7 distinct sample defects 12
+reduction 25 distinct sample defects 301
+centered identities and sign tests PASS
+stopped sieve tests PASS
+small-frequency bound / (k/L) [3.78513254801223858e-9, 3.78513254801223858e-9]
+semiprimes / window unit upper [0.788936253999234752, 0.788936253999234752]
+triples / window unit upper [0.0191458243429274932, 0.0191458243429274932]
+resonance plus boundary and tail [0.0855739204983342885, 0.0855739204983342885]
+contradiction margin in units k/log k [0.000034994, 0.000034994]
+uniform rough error / (k/L) [2.26167281281998086e-8, 2.26167281281998086e-8]
+out of range diagnostic at L=10.69, last term alone [2553.84230152767057, 2553.84230152767057]
+out of range diagnostic at L=123.88, last term alone [28190.0001927867626, 28190.0001927867626]
+out of range diagnostic at L=696.7273, last term alone [123953.031873450805, 123953.031873450805]
+out of range diagnostic at L=696.73, last term alone [123953.368418418839, 123953.368418418839]
+log(43800) [10.6873890963645375, 10.6873890963645375]
+analytic margins PASS
+record endpoints, jumps and terminal prime PASS (exhaustiveness external)
+gap band 514 55711 17 4 PASS
+gap band 514 139250 4 1 PASS
+gap band 514 2533310 341 100 PASS
+gap band 514 2693512 17 5 PASS
+gap band 652 25540 9 2 PASS
+gap band 778 12774 19 4 PASS
+gap band 906 1111 5 1 PASS
+gap band 1132 6931 5 1 PASS
+gap band 1220 2410 11 2 PASS
+gap band 1476 1611 29 5 PASS
+gap line margin 2 [0.0513259508753756998, 0.0513259508753756998]
+gap line margin 3 [1.69315492832895075, 1.69315492832895075]
+gap line margin 4 [1.82092223649579297, 1.82092223649579297]
+integer-slope and search margins PASS
+rank stress 5 8 49 49 reduced 21 21
+rank stress 6 9 60 60 reduced 24 24
+rank stress 7 10 72 72 reduced 27 27
+rank stress 25 28 459 459 reduced 81 81
+upper jet stress 5 13 91 103 12
+upper jet stress 6 15 120 138 18
+upper jet stress 7 17 153 178 25
+grid parameters N s multiplicity slack boxbits normbits resultantbits 70 5 1 21 1606 1632 12334
+grid parameters N s multiplicity slack boxbits normbits resultantbits 448 54 1 56 24688 24719 178857
+grid parameters N s multiplicity slack boxbits normbits resultantbits 6000 853 1 15 16458843 16458882 115290174
+grid parameters N s multiplicity slack boxbits normbits resultantbits 7453 2125 2 16 38272878 38272927 268081908
+large-point margins PASS
+lift test h p fibres max 2 5 50 5
+lift test h p fibres max 3 5 1250 125
+moment at s=h 2 45
+moment at s=h 3 545
+moment at s=h 4 7885
+explicit moment and Taylor budgets PASS
+center grid k N s start slack Bbits Cbits resultantbits 5 100 16 65536 15 2907 2929 15445
+center grid k N s start slack Bbits Cbits resultantbits 5 1000 196 2000000 15 288351 288379 1449895
+center grid k N s start slack Bbits Cbits resultantbits 7 70 5 65536 21 1606 1632 12334
+center grid k N s start slack Bbits Cbits resultantbits 7 448 54 500000 56 24688 24719 178857
+center grid k N s start slack Bbits Cbits resultantbits 7 6000 853 133000000 15 16458843 16458882 115290174
+all central thresholds and terminal inequalities PASS
+count comparison, determinant and exponents PASS
+PASS
+wall 4.48 cpu 2.69 rss 99080

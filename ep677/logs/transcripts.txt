@@ -1,0 +1,20 @@
+42 lengths; strip and determinant-row totals PASS
+gap lists c=1, top=463: 50647 gaps, 697015 starts PASS
+gap lists c=5, top=513: 412839 gaps, 6471538 starts PASS
+All 114 ratios, both window searches and exact-test totals PASS
+k=5: 7 pairs and chains, generator/checker logs and hashes PASS
+k=7: 22 pairs and chains, generator/checker logs and hashes PASS
+Lean: all 28 axiom lists within permitted set; Lean4Lean replay names PASS
+Five lattice pairs identical, 62 entries and both sets of GP outputs PASS
+Witness degree counts PASS (run nonic.py for the mathematical checks)
+k=5 chain wall-seconds summed across processes 136.02
+k=5 forms wall-seconds summed across processes 26.48
+k=5 generator wall-seconds summed across processes 126.89
+k=5 path wall-seconds summed across processes 24.52
+k=7 chain wall-seconds summed across processes 4342.27
+k=7 forms wall-seconds summed across processes 923.80
+k=7 generator wall-seconds summed across processes 3611.00
+k=7 path wall-seconds summed across processes 573.56
+k=7 replay wall-seconds summed across processes 367.66
+Recorded-run consistency PASS; no claim of full regeneration
+wall 0.59 cpu 0.56 rss 20240

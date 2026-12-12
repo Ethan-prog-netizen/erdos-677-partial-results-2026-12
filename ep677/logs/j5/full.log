@@ -1,0 +1,11 @@
+two column 0 orientation 1 checked 5 entries at 10000 bits PASS
+two column 1 orientation 1 checked 5 entries at 10000 bits PASS
+three_halves column 0 orientation 1 checked 6 entries at 15424 bits PASS
+three_halves column 1 orientation 1 checked 6 entries at 15424 bits PASS
+four column 0 orientation 1 checked 6 entries at 15104 bits PASS
+four column 1 orientation 1 checked 6 entries at 15104 bits PASS
+six column 0 orientation 1 checked 7 entries at 21664 bits PASS
+six column 1 orientation 1 checked 7 entries at 21664 bits PASS
+twelve column 0 orientation 1 checked 7 entries at 22464 bits PASS
+twelve column 1 orientation 1 checked 7 entries at 22464 bits PASS
+wall 0.21 cpu 0.08 rss 31524

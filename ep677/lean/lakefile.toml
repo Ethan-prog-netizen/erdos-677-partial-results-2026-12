@@ -1,0 +1,5 @@
+name = "ep677"
+version = "0.1.0"
+defaultTargets = ["Grid"]
+[[lean_lib]]
+name = "Grid"

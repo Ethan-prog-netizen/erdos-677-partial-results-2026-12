@@ -1,0 +1,22 @@
+admissible ratio count (k 5..46) 48957666
+septic ratios: [6/5, 5/4, 4/3, 3/2, 5/3, 2, 12/5, 5/2, 3, 10/3, 15/4, 4, 5, 6, 20/3, 15/2, 10, 12, 15, 20, 30, 60]
+63 table jumps and terminal prime PASS; record completeness from paper
+10 finite power bands PASS
+small slope cases and monotone endpoints PASS
+composite ratio upper 0.8080820783421622457
+total retained resonance and trimming bound 0.08557392049833428846
+reciprocal and scale inequalities PASS
+two-sided rank counts PASS
+N=70 slack=21 boxbits=1606 normbits=1632
+N=448 slack=56 boxbits=24688 normbits=24719
+N=6000 slack=15 boxbits=16458843 normbits=16458882
+N=7453 slack=16 boxbits=38272878 normbits=38272927
+J(h,h,5) 2 45
+J(h,h,5) 3 545
+J(h,h,5) 4 7885
+lift 2 50 5
+lift 3 1250 125
+quintic N=100 slack=15 boxbits=2907 normbits=2929
+quintic N=1000 slack=15 boxbits=288351 normbits=288379
+PASS
+wall 1.08 cpu 0.50 rss 14996

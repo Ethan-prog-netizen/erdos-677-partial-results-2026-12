@@ -1,0 +1,106 @@
+
+== Archive integrity ==
+All file hashes match
+
+== Lean 4.14.0, clean build and axiom whitelist ==
+Lean (version 4.14.0, x86_64-unknown-linux-gnu, commit 410fab728470, Release)
+ℹ [2/3] Built Grid
+info: ././././Grid.lean:486:0: 'EP677.member' depends on axioms: [propext, Quot.sound]
+info: ././././Grid.lean:487:0: 'EP677.powerStrip' depends on axioms: [propext]
+info: ././././Grid.lean:488:0: 'EP677.powerLcm' depends on axioms: [propext]
+info: ././././Grid.lean:489:0: 'EP677.powerHit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Grid.lean:490:0: 'EP677.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Grid.lean:491:0: 'EP677.uniqueHit' depends on axioms: [propext, Quot.sound]
+info: ././././Grid.lean:492:0: 'EP677.upperPrime' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Grid.lean:493:0: 'EP677.coprimePow' depends on axioms: [propext]
+info: ././././Grid.lean:494:0: 'EP677.gcdExtraction' depends on axioms: [propext]
+info: ././././Grid.lean:495:0: 'EP677.tinyFactor' depends on axioms: [propext, Quot.sound]
+info: ././././Grid.lean:496:0: 'EP677.twoForms' depends on axioms: [propext, Quot.sound]
+info: ././././Grid.lean:497:0: 'EP677.legalStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Grid.lean:498:0: 'EP677.leastStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Grid.lean:499:0: 'EP677.atomPrime' depends on axioms: [propext, Quot.sound]
+info: ././././Grid.lean:500:0: 'EP677.atomDivisor' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Grid.lean:501:0: 'EP677.powerTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Grid.lean:502:0: 'EP677.blockPos' depends on axioms: [propext, Quot.sound]
+info: ././././Grid.lean:503:0: 'EP677.gapBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Grid.lean:504:0: 'EP677.gapObstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Grid.lean:505:0: 'EP677.baseline' depends on axioms: [propext, Quot.sound]
+info: ././././Grid.lean:506:0: 'EP677.commonCore' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Grid.lean:507:0: 'EP677.anchorWindow' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././Grid.lean:508:0: 'EP677.consecutiveRatio' depends on axioms: [propext, Quot.sound]
+info: ././././Grid.lean:509:0: 'EP677.forcedAlignment' depends on axioms: [propext, Quot.sound]
+info: ././././Grid.lean:510:0: 'EP677.smallDet' depends on axioms: [propext, Quot.sound]
+info: ././././Grid.lean:511:0: 'EP677.twoApprox' depends on axioms: [propext, Quot.sound]
+info: ././././Grid.lean:512:0: 'EP677.prefixDenominator' depends on axioms: [propext, Quot.sound]
+info: ././././Grid.lean:513:0: 'EP677.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully.
+'EP677.member' depends on axioms: [propext, Quot.sound]
+'EP677.powerStrip' depends on axioms: [propext]
+'EP677.powerLcm' depends on axioms: [propext]
+'EP677.powerHit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP677.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP677.uniqueHit' depends on axioms: [propext, Quot.sound]
+'EP677.upperPrime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP677.coprimePow' depends on axioms: [propext]
+'EP677.gcdExtraction' depends on axioms: [propext]
+'EP677.tinyFactor' depends on axioms: [propext, Quot.sound]
+'EP677.twoForms' depends on axioms: [propext, Quot.sound]
+'EP677.legalStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP677.leastStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP677.atomPrime' depends on axioms: [propext, Quot.sound]
+'EP677.atomDivisor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP677.powerTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP677.blockPos' depends on axioms: [propext, Quot.sound]
+'EP677.gapBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP677.gapObstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP677.baseline' depends on axioms: [propext, Quot.sound]
+'EP677.commonCore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP677.anchorWindow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EP677.consecutiveRatio' depends on axioms: [propext, Quot.sound]
+'EP677.forcedAlignment' depends on axioms: [propext, Quot.sound]
+'EP677.smallDet' depends on axioms: [propext, Quot.sound]
+'EP677.twoApprox' depends on axioms: [propext, Quot.sound]
+'EP677.prefixDenominator' depends on axioms: [propext, Quot.sound]
+'EP677.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Grid
+adding thmDecl EP677.leastStep
+adding defnDecl EP677.block.match_1
+adding defnDecl EP677.block
+adding thmDecl EP677.block.eq_2
+adding thmDecl EP677.member
+adding thmDecl EP677.block.eq_1
+adding defnDecl EP677.IsPrime
+adding thmDecl EP677.powerStrip
+adding thmDecl EP677.powerLcm
+adding thmDecl EP677.powerHit
+adding thmDecl EP677.transfer
+adding defnDecl _private.Grid.0.EP677.block.match_1.splitter
+adding thmDecl EP677.prefixDenominator
+adding thmDecl EP677.tinyFactor
+adding thmDecl EP677.smallDet
+adding defnDecl EP677.Atom
+adding thmDecl EP677.atomPrime
+adding thmDecl EP677.atomDivisor
+adding thmDecl EP677.powerTest
+adding thmDecl EP677.blockPos
+adding thmDecl EP677.gapBlock
+adding thmDecl EP677.forcedAlignment
+adding thmDecl _private.Grid.0.EP677.block.match_1.eq_2
+adding thmDecl EP677.gapObstruction
+adding thmDecl EP677.coprimePow
+adding thmDecl EP677.uniqueHit
+adding thmDecl EP677.legalStep
+adding thmDecl EP677.anchorWindow
+adding thmDecl EP677.baseline
+adding thmDecl EP677.necessary
+adding thmDecl EP677.upperPrime
+adding thmDecl EP677.consecutiveRatio
+adding thmDecl _private.Grid.0.EP677.block.match_1.eq_1
+adding thmDecl EP677.twoForms
+adding thmDecl EP677.twoApprox
+adding defnDecl EP677.block._sunfold
+adding thmDecl EP677.gcdExtraction
+adding thmDecl EP677.commonCore
+Lean: all 28 axiom lists within permitted set; Lean4Lean replay names PASS
+PASS: --lean-replay. This checks the specified evidence, not the general conjecture.
+wall 15.50 cpu 10.68 rss 259992

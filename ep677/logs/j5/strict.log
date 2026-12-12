@@ -1,0 +1,16 @@
+two segments 77 max order 9778 P 0.40964465870375083 -0.595843819692942 Q 0.6494591733604249 0.35865890146109947
+independent lattice 7 minimum GS exponent 2856
+two precision 10000 PASS
+three_halves segments 79 max order 39740 P 0.24042119656152217 -0.2960854328503427 Q 0.4358064711693621 0.23519026365879334
+independent lattice 8 minimum GS exponent 3855
+three_halves precision 15424 PASS
+four segments 77 max order 27663 P 0.2256395013199171 -0.38433225817273065 Q 0.34278104058405423 0.21273478311068253
+independent lattice 8 minimum GS exponent 3775
+four precision 15104 PASS
+six segments 70 max order 48955 P 0.15349249923811692 -0.27636103748820107 Q 0.23988246766316354 0.1616462762199429
+independent lattice 9 minimum GS exponent 4814
+six precision 21664 PASS
+twelve segments 65 max order 43462 P 0.0829000687316139 -0.17037257865474512 Q 0.13196662649574134 0.1031532191532376
+independent lattice 9 minimum GS exponent 4991
+twelve precision 22464 PASS
+wall 37.78 cpu 37.71 rss 158308

@@ -1,0 +1,4 @@
+three_halves segments 79 max order 39740 P 0.24042119656152217 -0.2960854328503427 Q 0.4358064711693621 0.23519026365879334
+independent lattice 8 minimum GS exponent 3855
+three_halves precision 15424 PASS
+wall 9.04 cpu 6.75 rss 107224

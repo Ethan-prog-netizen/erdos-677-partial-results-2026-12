@@ -1,0 +1,34 @@
+
+== Archive integrity ==
+All file hashes match
+
+== Compile strip, gap and convergent-window enumerators ==
+k ratios small_lcms wide thin dyadic full_lcm collisions
+5 7 6140 289 190 42 0 0
+6 4 6140 175 114 34 0 0
+7 22 6139 1106 604 117 0 0
+k ratios small_lcms wide thin dyadic full_lcm collisions
+25 16402 6130 5431803 522596 58041 0 0
+k ratios thin dyadic mod_hits product_equal collisions
+5 7 190 42 0 0 0
+6 4 114 34 0 0 0
+7 22 604 117 0 0 0
+k ratios thin dyadic mod_hits product_equal collisions
+25 16402 522596 58041 0 0 0
+limit primes first_above maxgap gaps starts groups splits spill exact
+4879681 340621 4879687 154 7798 86762 11986 0 0 0
+limit primes first_above maxgap gaps starts anchors survivors fallbacks
+4879681 340621 4879687 154 7798 86762 99225 0 0
+
+== Compile degree-five and degree-seven matrix generators ==
+
+== k=5 ratio 4/3 ==
+newton:1.29741s hgcd:5.71889s integercheck:7.27292s 3 4 16800000 16799934 16799935 16800066 16800065 PASS
+
+3 4 16800000 16799934 16799935 16800066 16800065 4 d4f7581a52b2273b9680fd3fdaa28d809370d8ef899d29791acc8613ac7e4c70 PASS
+3 4 blocks 81 CPU 7.88585 PASS
+3 4 81 16799768 16800022 c00e4f110a399ac936d8dac056e9b1d2d8a90a563629aa64743a5c1c59c66ed4 PASS
+5/pair-3-4.bin: OK
+5/path-3-4.bin: OK
+PASS: --smoke. This checks the specified evidence, not the general conjecture.
+wall 33.44 cpu 27.36 rss 175636

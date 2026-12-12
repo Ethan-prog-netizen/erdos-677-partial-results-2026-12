@@ -1,0 +1,25 @@
+
+== Archive integrity ==
+All file hashes match
+
+== Build the research note ==
+e1/urw/palatino/uplri8a.pfb>
+Output written on /tmp/ep677.xlpQ9fHb/Erdos_677_Partial_Results.pdf (49 pages, 
+417700 bytes).
+Transcript written on /tmp/ep677.xlpQ9fHb/Erdos_677_Partial_Results.log.
+
+Output written on /tmp/ep677.xlpQ9fHb/Erdos_677_Partial_Results.pdf (49 pages, 
+419111 bytes).
+Transcript written on /tmp/ep677.xlpQ9fHb/Erdos_677_Partial_Results.log.
+
+Output written on /tmp/ep677.xlpQ9fHb/Erdos_677_Partial_Results.pdf (49 pages, 
+419111 bytes).
+Transcript written on /tmp/ep677.xlpQ9fHb/Erdos_677_Partial_Results.log.
+checking /tmp/ep677.xlpQ9fHb/Erdos_677_Partial_Results.pdf
+PDF Version: 1.7
+File is not encrypted
+File is not linearized
+No syntax or stream encoding errors found; the file may still contain
+errors that qpdf cannot detect
+PASS: --pdf. This checks the specified evidence, not the general conjecture.
+wall 2.16 cpu 2.05 rss 32900

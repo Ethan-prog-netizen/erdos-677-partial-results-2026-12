@@ -1,0 +1,42 @@
+
+== Archive integrity ==
+All file hashes match
+
+== Independent integration at full precision and two lattice calculations ==
+two segments 77 max order 9778 P 0.40964465870375083 -0.595843819692942 Q 0.6494591733604249 0.35865890146109947
+independent lattice 7 minimum GS exponent 2856
+two precision 10000 PASS
+three_halves segments 79 max order 39740 P 0.24042119656152217 -0.2960854328503427 Q 0.4358064711693621 0.23519026365879334
+independent lattice 8 minimum GS exponent 3855
+three_halves precision 15424 PASS
+four segments 77 max order 27663 P 0.2256395013199171 -0.38433225817273065 Q 0.34278104058405423 0.21273478311068253
+independent lattice 8 minimum GS exponent 3775
+four precision 15104 PASS
+six segments 70 max order 48955 P 0.15349249923811692 -0.27636103748820107 Q 0.23988246766316354 0.1616462762199429
+independent lattice 9 minimum GS exponent 4814
+six precision 21664 PASS
+twelve segments 65 max order 43462 P 0.0829000687316139 -0.17037257865474512 Q 0.13196662649574134 0.1031532191532376
+independent lattice 9 minimum GS exponent 4991
+twelve precision 22464 PASS
+two column 0 orientation 1 checked 5 entries at 10000 bits PASS
+two column 1 orientation 1 checked 5 entries at 10000 bits PASS
+three_halves column 0 orientation 1 checked 6 entries at 15424 bits PASS
+three_halves column 1 orientation 1 checked 6 entries at 15424 bits PASS
+four column 0 orientation 1 checked 6 entries at 15104 bits PASS
+four column 1 orientation 1 checked 6 entries at 15104 bits PASS
+six column 0 orientation 1 checked 7 entries at 21664 bits PASS
+six column 1 orientation 1 checked 7 entries at 21664 bits PASS
+twelve column 0 orientation 1 checked 7 entries at 22464 bits PASS
+twelve column 1 orientation 1 checked 7 entries at 22464 bits PASS
+Certified lattice length at least 2^2856 and X < 2^3904.
+Ratio two has only the overlap (7, 8).
+Certified lattice length at least 2^3855 and X < 2^6290.
+Ratio three halves has only the overlap (12, 13).
+Certified lattice length at least 2^3775 and X < 2^6138.
+Ratio four is excluded by the verified centered search.
+Certified lattice length at least 2^4814 and X < 2^9049.
+Ratio six has only the product overlaps (3, 4) and (5, 7).
+Certified lattice length at least 2^4991 and X < 2^9440.
+Ratio twelve has only the product overlap (5, 8).
+PASS: --periods. This checks the specified evidence, not the general conjecture.
+wall 40.64 cpu 40.04 rss 233676

@@ -1,0 +1,4 @@
+Certified the fourth real period from the half-line integrals.
+Only the overlaps (3, 4) and (5, 7) through X = 2^48000.
+Wrote the certified lattice to /tmp/ep-logs/six.gp.
+wall 117.82 cpu 117.61 rss 98968

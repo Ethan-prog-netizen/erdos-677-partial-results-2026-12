@@ -1,0 +1,2306 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools}
+\usepackage[sc]{mathpazo}
+\usepackage[a4paper,top=23mm,bottom=23mm,left=22mm,right=22mm,headheight=23pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage{microtype,booktabs,array,tabularx,fancyhdr,titlesec,xcolor,enumitem}
+\usepackage{xurl}
+\usepackage[unicode,bookmarksnumbered,breaklinks]{hyperref}
+\usepackage{lastpage}
+\definecolor{ink}{HTML}{162B38}
+\definecolor{accent}{HTML}{02665C}
+\definecolor{muted}{HTML}{516570}
+\definecolor{rulegray}{HTML}{BDCDCB}
+\hypersetup{pdftitle={Equal LCMs of disjoint blocks: explicit exclusions for Erdos problem 677},
+ pdfauthor={Perplexity Computer},pdfsubject={Partial results and reproducible verification},
+ colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.3pt plus .6pt minus .8pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\skip\footins}{12pt}
+\setlist{leftmargin=1.4em,itemsep=2pt,topsep=2pt,parsep=1pt}
+\setcounter{tocdepth}{2}
+\renewcommand{\arraystretch}{1.19}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\titleformat{\section}{\sffamily\bfseries\LARGE\color{ink}}{\color{accent}\thesection}{.6em}{}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{accent}}{\thesubsection}{.6em}{}
+\titlespacing*{\section}{0pt}{0pt}{9pt}
+\titlespacing*{\subsection}{0pt}{9pt}{3pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{accent}\bfseries ERD\H OS \#677}
+\fancyhead[R]{\sffamily\small\color{muted}Equal LCMs of disjoint blocks}
+\fancyfoot[L]{\sffamily\small\color{muted}Perplexity Computer \quad / \quad Partial results \quad / \quad 12 December 2026}
+\fancyfoot[R]{\sffamily\small\color{accent}\thepage\enspace/\enspace\pageref*{LastPage}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height .5pt\hfill}}
+\newcommand{\key}[1]{\textcolor{accent}{\textsf{\textbf{#1}}}}
+\newcommand{\claim}[2]{\par\key{#1.}\enspace #2\par}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\src}[2]{\footnote{#1. \url{#2}}}
+\newcommand{\lc}{\operatorname{lcm}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\Cbin}[2]{\tbinom{#1}{#2}}
+\newcommand{\newpg}{\clearpage}
+\newcommand{\pmin}{P^{-}}
+\newcommand{\nunit}{\mathcal U}
+\newcommand{\fracpart}[1]{\left\{#1\right\}}
+\newcommand{\juls}{\src{T. Julsgaard, preprint, version 3 (2026)}{https://doi.org/10.6084/m9.figshare.35163202}}
+\newcommand{\oline}{\textcolor{muted}{\rule{\linewidth}{.35pt}}}
+\raggedbottom
+\begin{document}
+\color{ink}
+\thispagestyle{fancy}
+\vspace*{1mm}
+{\sffamily\color{accent}\bfseries NUMBER THEORY \quad / \quad RESEARCH NOTE FOR REVIEW\par}
+\vspace{3pt}
+{\sffamily\bfseries\fontsize{28}{32}\selectfont Equal LCMs of disjoint blocks\par}
+{\sffamily\large Explicit exclusions for Erd\H os problem \#677\par}
+\vspace{4pt}
+\key{Status: OPEN.} We do not prove the assertion for every pair of disjoint blocks.
+We give explicit exclusion ranges and necessary conditions on a counterexample. The
+mathematical arguments are presented for review; the independent code checks are not
+a formal verification of the manuscript.
+
+For integers \(k,n\ge1\) and \(m\ge n+k\), write
+\[
+ L_k(x)=\lc(x+1,\ldots,x+k),\qquad L=\log k.
+\]
+The question is whether \(L_k(n)=L_k(m)\) is impossible.\src{T. F. Bloom, Erd\H os problem \#677}{https://www.erdosproblems.com/677}
+Call such an equality a collision. Logs are natural except where a base is shown.
+
+\subsection*{What the arguments exclude}
+\begin{tabularx}{\linewidth}{@{}P{.26\linewidth}Y@{}}
+\toprule
+\textsf{Domain} & \textsf{Exclusion or necessary condition}\\
+\midrule
+Large \(k\), \S\S2--3 &
+No collision for \(m\le k^6\) if \(L\ge22\,000\), for \(m\le k^{6.68}\) if
+\(L\ge44\,000\), or for \(m\le k^{7.29}\) if \(L\ge80\,000\).
+For any real \(B\ge8\), \(m\le k^B\) is excluded if
+\(L\ge10^9 B^2\log(2B)\).\\
+Finite ranges, \S4 &
+For \(5\le k\le46\), no collision if \(2n+k+1<2^{43}\), with unrestricted \(m\).
+For \(5\le k\le55\,711\), exclusion through \(m\le k^{17/4}\) combines exact
+searches with a published prime-gap table. The corresponding limit for
+\(m\le k^{3.41}\) is \(k=2\,533\,310\).\\
+Very large \(n\), \S5 &
+If \(n\ge k^{2k^4}\), \(k\ge5\), a collision would require a nontrivial
+coprime excess in every cell of the \(k\)-by-\(k\) gcd grid. Two-sided bounds are
+given. This is not an upper bound on \(n\).\\
+Individual lengths, \S6 &
+The certificates exclude \(n\le 2^{20\,800\,000}\) at length five and
+\(n\le 2^{176\,000\,000}\) at length seven, without restricting \(m\).
+For \(k=6,8,9,10\) they exclude \(2n+k+1<2^{65537}\).\\
+\bottomrule
+\end{tabularx}
+
+\subsection*{Reading the claims}
+Section 1 gives the elementary reduction. Sections 2 and 3 prove the analytic
+estimates, including the moment bound, rather than assuming a prime exponential-sum
+estimate. Section 7 audits specific length-five computations. Section 8 gives a
+count, not a cutoff. Section 9 records the open ranges and the limits of the
+Lean and numerical checks. The archive contains executable sources and logs.
+
+\newpg
+\section{Elementary reduction}\label{sec:basic}
+\subsection{Products, defects and ratios}
+Write \(P_k(x)=\prod_{i=1}^k(x+i)\), \(D_k(x)=P_k(x)/L_k(x)\) and
+\(M_j=\lc(1,\ldots,j)\). For a prime power \(q=p^e\) with \(e\ge1\), put
+\[
+ c_q(x)=\floor{(x+k)/q}-\floor{x/q}.
+\]
+The valuation of a product counts hits with multiplicity, whereas the LCM records
+one hit for each power present. Thus
+\[
+ v_p(D_k(x))=\sum_{p^e\le k}(c_{p^e}(x)-1).
+ \tag{1}
+\]
+Indeed \(c_q\ge1\) for \(q\le k\); above \(k\) there is at most one hit. In
+particular \(M_k\mid L_k(x)\). Each term in (1) is at least
+\(\lfloor k/q\rfloor-1\) and at most \(\lfloor(k-1)/q\rfloor\). Summing gives
+\[
+ k!/M_k\ \mid\ D_k(x)\ \mid\ (k-1)! .
+ \tag{2}
+\]
+The last divisibility also holds for the product divided by the LCM of any
+nonempty subset of the block: reducing a count cannot increase its excess over one.
+
+For a collision, reduce the positive rational number
+\[
+ R=\frac{P_k(m)}{P_k(n)}=\frac{D_k(m)}{D_k(n)}=\frac ba>1,\qquad
+ \gcd(a,b)=1,\qquad \lambda=R^{1/k}.
+ \tag{3}
+\]
+For \(q\mid k\) the count is fixed, and for every other \(q\le k\) it varies by
+at most one. Hence
+\[
+ a\mid M_k/k,\qquad b\mid M_k/k,\qquad aP_k(m)=bP_k(n).
+ \tag{4}
+\]
+Conversely, the product identity and the actual defect ratio \(D_k(m)/D_k(n)=b/a\)
+imply equality of LCMs. The divisor conditions alone are only a necessary test.
+
+\subsection{Growth without a prime number theorem}
+For every \(k\), \(M_k\le4^k\). For \(k=2r\), the quotient \(M_{2r}/M_r\)
+divides \(\binom{2r}{r}\): each prime power in \((r,2r]\) contributes one to
+the factorial valuation difference. For \(k=2r+1\), \(M_{2r+1}/M_{r+1}\)
+likewise divides \(\binom{2r+1}{r}\). The bounds \(2^{2r}\) for both binomials
+follow by summing the binomial row, using two equal middle terms in the odd
+case. Induction from \(M_1=1\) proves the assertion. Thus \(\lambda\le4\).
+
+For \(k=1\) the LCM is strictly increasing. For \(k=2\), (4) gives \(a=b=1\),
+contrary to (3). The reductions that follow concern \(k\ge2\).
+
+\newpg
+\subsection{A shift bound and the excess grid}
+Let \(d=m-n\ge k\). A prime power divides \(L_k(x)\) exactly when it divides a
+block entry. At a collision, matching entries for that power show it divides some
+\(d+j-i\), with \(1\le i,j\le k\). Taking maximum powers separately proves
+\[
+ L_k(m)\mid L_{2k-1}(d-k).
+ \tag{5}
+\]
+In particular an upper block containing a prime cannot collide: the prime is larger
+than all entries of the lower block. Writing \(h=2k-1\), (2) and (5) imply
+\[
+ (m/k)^k < L_k(m)\le (d+k)^h M_h/h!
+ \le \bigl(4\ee(d+k)/h\bigr)^h .
+\]
+Here \(\log(h!)\ge\int_1^h\log u\,du\ge h\log h-h\).
+Since \(m/k\ge1\) and \(k/h>1/2\),
+\[
+ d+k>\sqrt{mk}/(4\ee).
+ \tag{6}
+\]
+The Lean statements \code{gapBlock} and \code{baseline} prove (5) and
+\(M_k\mid L_k(x)\) for the recursive LCM, without postulating prime factorization.
+
+Set
+\[
+ g_{ij}=\gcd(n+i,m+j),\qquad u_{ij}=g_{ij}/\gcd(g_{ij},M_k).
+\]
+If \(p\mid u_{ij}\), the power \(p^{1+v_p(M_k)}>k\) hits both entries, so no
+other row or column can contain it. The \(u_{ij}\) are pairwise coprime. Under
+equality of LCMs the full excess in each entry is transported to the unique
+matching entry, giving
+\[
+ \prod_{j=1}^k u_{ij}=\frac{n+i}{\gcd(n+i,M_k)},\qquad
+ \prod_{i=1}^k u_{ij}=\frac{m+j}{\gcd(m+j,M_k)}.
+ \tag{7}
+\]
+This follows valuation by valuation: a power above the baseline that occurs in
+one block occurs to the same maximum exponent in the other.
+
+\subsection{Centering}
+Put \(x=2n+k+1,\ y=2m+k+1\), and let \(J_k\) consist of the positive members
+of \(k-1,k-3,\ldots\). Pairing offsets gives
+\[
+ 2^k P_k(n)=x^k\Gamma(x),\qquad
+ \Gamma(x)=\prod_{j\in J_k}(1-j^2/x^2),\qquad
+ H=\sum_{j\in J_k}j^2=\frac{k(k^2-1)}6 .
+ \tag{8}
+\]
+For the last identity, sum \((2i-k-1)^2\) over \(1\le i\le k\) and halve it.
+The function \(\Gamma\) is positive and increasing for \(x>k-1\); therefore
+\(1<y/x<\lambda\). In particular \(m<4n+3(k+1)/2\).
+
+\newpg
+\subsection{The thin strip around the limiting slope}
+Put \(v=y/x\), \(\xi=(\lambda-1)/2\), and define
+\[
+ f=x(\xi x-d)=\tfrac12 x^2(\lambda-v),\qquad
+ C=\frac{H}{2k}(\lambda-\lambda^{-1}),\qquad e_0=(k-1)^2/x^2.
+\]
+Integrate \(1/(1-t)\) between \(j^2/y^2\) and \(j^2/x^2\), and sum over
+the paired offsets. Formula (8) gives
+\[
+ H(x^{-2}-y^{-2})\le k\log(\lambda/v)
+ \le H(x^{-2}-y^{-2})/(1-e_0).
+\]
+Using \((\lambda-v)/\lambda\le\log(\lambda/v)\le(\lambda-v)/v\)
+and \(v<\lambda\) proves the useful bounds
+\[
+ \frac{H}{2k}(v-v^{-1})\le f\le\frac{C}{1-e_0},
+ \qquad C-f\le\frac{2Hf}{kx^2}.
+ \tag{9}
+\]
+For the last inequality subtract the lower bound from \(C\), and use
+\((\lambda-v)(1+1/(\lambda v))\le2(\lambda-v)\).
+This is an inequality, not an asymptotic expansion. In particular a finite
+search fixing the earlier start does not need to guess an upper limit for \(m\).
+
+\subsection{Prime occupancy in a short window}
+Use the half-centers \(A=x/2,\ B_0=y/2\) and write \(\|t\|_{\R/\Z}\) for
+distance to the nearest integer. For integer \(q>k\) the lower block contains
+a multiple of \(q\) exactly when
+\[
+ \|A/q\|_{\R/\Z}< k/(2q).
+ \tag{10}
+\]
+The interval \((A-k/2,A+k/2)\) has half-integral endpoints and contains
+precisely the \(k\) entries. For a prime power \(q\), a collision therefore
+gives identical truth values for (10) at both centers. No such assertion is made
+for arbitrary composite moduli.
+
+\claim{Why use moduli near \(2k\)}{In that window the threshold in (10) is
+near \(1/4\), so the square wave \(\operatorname{sgn}(\cos 2\pi t)\) has the
+right two semicircles. Its nonconstant modes are all odd. The only possible
+large resonances will have to lie on a single line, and their total mass can
+be bounded without requiring cancellation on that line.}
+
+The next two sections turn this observation into an exclusion theorem. The
+inputs from published prime estimates are isolated in \S2.1 and \S2.2.
+The finite exclusions in \S4 and the algebra in \S5 do not depend on the
+exponential-sum estimates.
+\newpg
+\section{A short window of rough integers}\label{sec:rough}
+\claim{Theorem A}{For an integer \(r\ge6\) choose \(B,L_r,c\) from the table.
+If \(L=\log k\ge L_r\), there is no collision with \(m\le k^B\).}
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+\(r\)& \(B\)& \(L_r\)& \(c\)\\
+\midrule
+6 & 6 & \(22\,000\) & \(0.20\)\\
+7 & 6.68 & \(44\,000\) & \(0.20\)\\
+\(\ge8\) & \(1.79+11r/16\) & \((80\,000+4\,000(r-8))2^{r-8}\) & \(0.22\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular \(B(8)=7.29>4+4\sqrt6/3\). The proof uses a stopped inclusion-exclusion
+identity on numbers near \(2k\). It bounds the composites by counting and uses
+cancellation for the entire rough set. We need no estimate for a sum restricted
+to primes alone.
+
+\subsection{Very small starts and the diagonal}
+Let \(\gamma=0.01095,\ \eta=0.0053\), and \(H_0=2\,000\,000\).
+If \(m\le k^{1+\gamma}\), take \(z_0=\lceil m^{1/90}\rceil\).
+Theorem 1.4 of Cully-Hugill and Johnston gives a prime strictly between
+\(z_0^{90}\) and \((z_0+1)^{90}\).\src{M. Cully-Hugill and D. R. Johnston, On the error term in the explicit formula of Riemann--von Mangoldt II, Theorem 1.4 (v3, 2026)}{https://arxiv.org/html/2402.04272v3}
+Since \(m\ge k+1\), the distance above \(m\) is at most
+\[
+ 180(m^{1/90}+2)^{89}<181m^{89/90}<k.
+\]
+The first comparison follows from \(180(1+2\exp(-22000/90))^{89}<181\);
+the second uses \(22000(1-89(1+\gamma)/90)>\log181\). This contradicts
+upper prime exclusion.
+
+We may suppose \(m>k^{1+\gamma}\). Then \(n>m/5\) by (8) and \(m>20k\).
+In (6) we have
+\[
+ \exp((\gamma/2-\eta)L)>4\ee(1+\exp(-\eta L)),\qquad
+ \exp((\gamma-\eta)L)>10H_0,
+\]
+as is seen at \(L=22\,000\), with improving margins thereafter. Hence
+\[
+ d>k^{1+\eta},\qquad A>2H_0 k^{1+\eta}.
+ \tag{11}
+\]
+The first inequality prevents an unestimated equal-frequency diagonal.
+The second will force all other small frequencies to be proportional.
+
+\newpg
+\subsection{Counting primes and composites}
+Write \(\rho=5/16,\ U=k^{.02},\ z=k^\rho,\ J=(2k,2.002k]\). Let
+\(\mathcal R=\{q\in J\cap\Z:\pmin(q)>z\}\), where \(\pmin\) denotes the smallest
+prime divisor, and \(\pmin(1)=+\infty\). Set \(\nunit=.002k/L\).
+For \(\vartheta(x)=\sum_{p\le x}\log p\) we use
+\[
+ |\vartheta(x)-x|<.2x/(\log x)^2\qquad (x\ge3\,594\,641).
+ \tag{12}
+\]
+This is exactly the \(j=2,\eta_2=.2\) column of Dusart, Theorem 5.2.\src{P. Dusart, Estimates of some functions over primes without R.H. (2010), Theorem 5.2, p. 4}{https://arxiv.org/pdf/1002.0442}
+It gives relative errors \(\epsilon=10^{-8}\) above \(z\) and \(2\cdot10^{-6}\)
+above \(U\), since \(L\ge22000\). Also
+\(\log M_k\le\vartheta(k)+\sqrt k L<1.01k\), since for each prime at most
+\(\sqrt k\) the extra powers contribute at most \(L\) in total. Thus
+\(B_0/A<\lambda<2.8\).
+
+For \(a_0\ge z\), the theta mass of \((a_0,1.001a_0]\) differs from its
+length by at most \(2.001\epsilon a_0\). Dividing the lower estimate for \(J\)
+by \(\log(2.002k)\) gives at least \(.999\nunit\) primes. For an integer
+\(D>0\) with \(2k/D\ge z\) the corresponding upper count in \(J/D\) is
+\[
+ \frac{1.0001\nunit}{D(1-\log D/L)}\qquad(\log D<L).
+ \tag{13}
+\]
+For positive decreasing \(g\) on \([v,w]\) with relative theta error \(\epsilon'\),
+integration by parts gives
+\[
+ \sum_{v<p\le w}g(p)\log p
+ \le (1+\epsilon')\int_v^w g(u)\,du+2\epsilon'v g(v).
+ \tag{14}
+\]
+Indeed use the upper bound on \(\vartheta\) at \(w\) and in the term
+\(-\int\vartheta\,dg\), and the lower bound at \(v\).
+
+Four factors above \(z\) already exceed \(2.002k\). For a semiprime, take
+the smaller prime \(p\le k^{.5001}\), use (13) on the other, then (14)
+with \(g(u)=1/[u\log u(1-\log u/L)]\). It decreases because the logarithmic
+derivative times \(u\) is \(-1-1/\log u+1/(L-\log u)<0\).
+The semiprime count in units of \(\nunit\) is at most
+\[
+ 1.0001\left((1+\epsilon)\log\frac{.5001(1-\rho)}{.4999\rho}
+       +\frac{2\epsilon}{L\rho(1-\rho)}\right)<.790.
+ \tag{15}
+\]
+
+\newpg
+\subsection{Triple products and the stopped identity}
+For a triple \(p_1\le p_2\le p_3\) of primes, allowing repeats,
+\(p_1\le k^{.3334}\) and \(p_2\le k^{.3438}\), by taking a cube root of
+\(2.002k\) and a square root of \(2.002k/z\), respectively. Since
+\(1-.3334-.3438>\rho\), (13) applies to \(D=p_1p_2\). With
+\[
+ V(u,v,e)=(1+e)\log(v/u)+2e/(uL),
+\]
+(14) for \(g(t)=1/(t\log t)\) bounds the reciprocal prime sum on
+\((k^u,k^v]\) by \(V\). Thus the triple count divided by \(\nunit\) is at most
+\[
+ \frac{1.0001\,V(\rho,.3334,\epsilon)V(\rho,.3438,\epsilon)}
+      {1-.3334-.3438}<.020 .
+\]
+We retain the weaker bound \(.82\nunit\) for all composites. We also need
+\[
+ \sum_{U\le p\le z}\frac1p
+ \le V(.02,\rho,2\cdot10^{-6})+U^{-1}<3 .
+ \tag{16}
+\]
+All the upper bounds here are largest at \(L=22000\).
+
+\claim{Stopped expansion}{For the sum over \(\mathcal R\), write \(q=dv\).
+There is a free sum with weight \(\mu(d)\) over \(d<U\), and a second sum
+over squarefree \(d\ge U\) with prime factors at most \(z\),
+\(d/\pmin(d)<U\), with weight \(\mu(d)1_{\pmin(v)\ge\pmin(d)}\). In both
+sums \(dv\in J\).}
+
+To see this, expand the product of \(1-1_{p\mid q}\) over \(p\le z\) in
+decreasing order of primes. Follow a term until the product \(d\) of selected
+primes first reaches \(U\), leaving all smaller primes unexpanded. Its last
+selected prime is \(p=\pmin(d)\); the remaining product says exactly that
+no prime below \(p\) divides \(v\). This permits another factor \(p\) in \(v\).
+Terms never reaching \(U\) give the free sum, since \(U<z\).
+
+A crossing \(d\) is either a prime in \([U,z]\) or a composite below \(U^2\):
+in the latter case \(p\le d/p<U\). In particular every crossing is at most \(z\).
+Keeping this distinction, instead of using a balanced bilinear sum throughout,
+is important for the thresholds in Theorem A.
+
+\newpg
+\subsection{A reciprocal phase on a single interval}
+Put \(e(t)=\exp(2\pi i t)\). For any interval \(I\subset[M,3M]\), sums
+are over integers in the interval. We prove the following estimate, including
+its constants.
+
+\claim{Lemma A1}{Suppose \(M\ge k^{11/16}\), \(s>0\), \(R_0\) a nonnegative
+integer with \(2^{R_0}s\le .22\). Then
+\[
+ \left|\sum_{v\in I} e(TM/v)\right|\le512M k^{-s}
+ \quad\text{if}\quad
+ k^{2s}\le |T|\le M^{R_0+2} k^{-(2^{R_0+2}-2)s}.
+ \tag{17}
+\]}
+
+First, if a differentiable phase \(F\) has monotone derivative lying between
+\(j+h\) and \(j+1-h\), \(j\in\Z,\ 0<h\le1/2\), the absolute sum is at most
+\(2/h\). Consecutive differences \(\Delta_v=F(v+1)-F(v)\) lie in the same
+interval and are monotone. Telescope
+\(e(F(v))=(e(F(v+1))-e(F(v)))/(e(\Delta_v)-1)\) except at the last
+integer. The end terms cost at most \(2/(4h)\), since
+\(\sin(\pi h)\ge2h\); the variation of \(-1/2-i\cot(\pi\Delta_v)/2\)
+is at most \(1/(2h)\). Adding the last term suffices, also for a singleton.
+
+If \(0<\lambda_1\le |F''|\le\Lambda\) with continuous \(F''\), then
+\[
+ \left|\sum_{v\in I}e(F(v))\right|
+ \le 20(M\Lambda+1)/\sqrt{\lambda_1}.
+ \tag{18}
+\]
+For \(\lambda_1\ge1/16\) this follows from \(3M\) trivially. Otherwise put
+\(h=\sqrt{\lambda_1}\). The range of \(F'\) has length at most \(2M\Lambda\).
+At most \(2M\Lambda+2\) integers are within \(h\) of this range, each giving
+a bad interval of length at most \(2h/\lambda_1\) and at most \(2/h+1\)
+integer points. The at most \(2M\Lambda+3\) good pieces cost \(2/h\) each.
+These bounds sum to less than (18).
+
+For \(0\le j\le R_0\) consider
+\[
+ k^{2s}M^j\le |T|\le M^{j+2}k^{-(2^{j+2}-2)s}.
+ \tag{19}
+\]
+They cover (17): for adjacent indices \(2^{j+2}s\le2^{R_0+1}s\le.44\)
+and \(M\ge k^{11/16}\). Each individual interval is nonempty since
+\(2^{j+2}s\le .88<2(11/16)\).
+
+\newpg
+\subsection{The differencing constants}
+Fix \(j\) satisfying (19). Difference \(j\) times using
+\(H_i=\lfloor k^{2^i s}\rfloor,\ 1\le i\le j\), and positive shifts
+\(1\le h_i\le H_i\). The support after each difference is the intersection
+of the required translated intervals. Let \(E_i\) be the mean absolute sum
+at depth \(i\), divided by \(M\), averaging independently over all shifts
+used so far. In particular \(E_0\) is the desired normalized sum.
+
+For any previous sum \(S=\sum z_v\) extended by zero, write \(H_i S\)
+as the sum of the \(H_i\) translates. The union of their supports has at
+most \(2M+H_i\le3M\) integers. Cauchy--Schwarz and expansion of the square
+give
+\[
+ \frac{|S|^2}{M^2}\le\frac9{H_i}+
+ \frac6{H_i}\sum_{h=1}^{H_i}\frac{|\sum_v z_{v+h}\overline{z_v}|}{M}.
+\]
+Here the diagonal has at most \(3MH_i\) terms; the multiplicity of a
+nonzero shift is at most \(H_i\). Average and use Jensen's inequality:
+\[
+ E_{i-1}^2\le24 k^{-2^i s}+8E_i .
+ \tag{20}
+\]
+For the terminal sum the second derivative in absolute value lies between
+\(\Lambda/3^{j+3}\) and \(\Lambda\), where
+\[
+ \Lambda=(j+2)!\,|T|h_1\cdots h_j/M^{j+2}.
+\]
+Indeed a difference is the integral of a derivative over the shift, and
+the derivative of order \(j+2\) of \(TM/v\) has constant sign throughout
+the full interval. In (18), after division by \(M\), the two terms involve
+\(\sqrt\Lambda\) and \(1/(M\sqrt\Lambda)\).
+The first is at most \(\sqrt{(j+2)!}k^{-2^j s}\) by (19), using
+\(\prod H_i\le k^{(2^{j+1}-2)s}\). The second has mean at most
+\(3^j k^{-2^j s}/\sqrt{(j+2)!}\) since
+\(H_i^{-1}\sum_{h\le H_i}h^{-1/2}\le2/\sqrt{H_i}\le3 k^{-2^i s/2}\).
+Thus
+\[
+ k^{2^j s} E_j\le40\cdot 3^{(3j+3)/2}\sqrt{(j+2)!}
+ \le32\cdot16^{2^j}.
+ \tag{21}
+\]
+At zero the comparison is \(40\cdot3\sqrt6<512\). The successive ratio
+on the left is \(3^{3/2}\sqrt{j+3}\le16^{2^j}\), starting at \(9\)
+and increasing by a factor below two. By (20), if
+\(F_i=k^{2^i s}E_i\) then \(F_{i-1}^2\le24+8F_i\). Backwards induction
+with (21) yields \(F_0\le512\), proving (17).
+
+\newpg
+\subsection{Crossing terms with a varying cutoff}
+We seek, uniformly in a real frequency \(X\),
+\[
+ \left|\sum_{q\in\mathcal R} e(X/q)\right|
+ \le 10^{-7} k/L,\qquad k^{1+\eta}\le|X|\le k^{B+.001}.
+ \tag{22}
+\]
+Write \(T_0=|X|/k\), \(t=c/2^r\). In the free sum take \(M=k/d\);
+in the crossing sum partition \(d\) into \(D\le d<2D\) with \(D=2^i U\)
+and \(D\le z\), and put \(M=k/D\). There are at most \(L\) such ranges
+because \((\rho-.02)L/\log2+1<L\). In all cases \(v\in[M,3M]\).
+
+Here is a way to apply Cauchy--Schwarz without counting a different incomplete
+sum for each cutoff. In a range order the eligible \(d\)'s by increasing
+\(\pmin(d)\), breaking ties arbitrarily. For each \(v\) the mask permits a
+prefix. Pad to a power of two with zero weights. Every prefix splits, by
+its binary expansion, into at most one aligned interval per level of the
+binary subdivision. Including the root there are at most
+\(2+\log(2D)/\log 2<L\) levels. Retain \(dv\in J\) inside the individual sums.
+
+At one level the contribution in absolute value, squared, is bounded by
+\[
+ 3M\sum_{\mathcal B}\ \sum_{M\le v\le3M}
+ \left|\sum_{d\in\mathcal B}\mu(d)1_{dv\in J}e(X/(dv))\right|^2 .
+ \tag{23}
+\]
+In fact first sum over \(v\) with its selected interval, apply Cauchy, then
+enlarge the nonnegative square sum to all intervals \(\mathcal B\) of the
+level. For an ordered pair \(d,d'\) the remaining \(v\) restriction is an
+interval. The frequency parameter in (17) is, in absolute value,
+\[
+ T_{dd'}=\frac{|X||d-d'|}{dd'M}
+ =\frac{T_0 D|d-d'|}{dd'} .
+ \tag{24}
+\]
+At each level each pair can occur in at most one interval. The sign of
+the frequency never matters, by conjugation.
+
+\claim{Use at low frequency}{Assume \(k^\eta\le T_0<k^{.1}\).
+The first derivative in the free sum has magnitude between
+\(T_0/(9M)\) and \(T_0/M<1/2\). Its cost is at most \(18M/T_0\);
+summing in \(d<U\) gives \(18 L k/T_0\).}
+
+\newpg
+\subsection{Off-diagonal pairs and short shifts}
+For \(h=|d-d'|>0\), (24) lies between \(T_0 h/(4D)\) and \(2T_0\).
+In the low-frequency range, \(2T_0/M<1/2\), hence the absolute inner
+correlation is at most \(72MD/(T_0h)\). There are at most \(2D\)
+diagonal terms and \(4D\) ordered pairs per positive \(h\).
+Since \(\sum_{h\le 2D}1/h\le L\), (23) is at most
+\[
+ 3M^2\bigl(6D+288D^2 L/T_0\bigr).
+\]
+Taking the square root, summing levels and ranges, and adding the free part
+gives \(50L^{5/2}k^{1-\eta/2}\), using \(D\ge k^{.02}\).
+After division by \(k/L\), the bound is at most
+\(50\cdot22000^{7/2}\exp(-.0053\cdot11000)<3.79\cdot10^{-9}\);
+its logarithmic derivative is negative. This proves (22) at low frequency.
+
+Now suppose \(T_0\ge k^{.1}\). Apply (17) with
+\((R_0,s)=(r-1,2t)\) to the free sum. Here \(M\ge k^{.98}\), the
+parameter is \(T_0\), and the total cost is at most \(512L k^{1-2t}\).
+Use the same pair of parameters in (23) for all crossing composites, and
+also for crossing primes if \(|X|<k^2\). The relevant endpoint checks are
+\[
+ .96(r+1)-4c>B-1+.001,\qquad
+ (11/16)(r+1)-4c>1,\qquad .079>4t,\quad .02>2t.
+ \tag{25}
+\]
+These follow by substitution for \(r=6,7,8\), then by comparing linear
+slopes for \(r\ge8\). For composites, \(D<U^2\) gives \(M>k^{.96}\).
+For the primes in this case \(T_{dd'}\le T_0<k\), since \(h<D\).
+
+Pay trivially for \(h<Dk^{-.02}\), including \(h=0\). Otherwise
+\(T_{dd'}\ge k^{.08}/4\ge k^{.079}\), so (17) applies. The double sum
+in (23), before the outside factor \(3M\), is at most
+\[
+ M\bigl[6D(1+2Dk^{-.02})+4\cdot512D^2 k^{-2t}\bigr].
+\]
+Thus one level costs at most \(100 k^{1-t}\), using
+\(\sqrt{54+12\cdot512}<100\). The total is at most \(100L^2k^{1-t}\).
+The case of large frequencies at prime crossings is treated next.
+
+\newpg
+\subsection{Prime crossings at large frequencies}
+Suppose \(|X|\ge k^2\). Divide \([D,2D)\) into consecutive intervals of
+length \(H_1=\lfloor k^{.008}\rfloor\), shortening the last if needed.
+Within each interval replace the cutoff \(\pmin(v)\ge p\), for a crossing
+prime \(p\), by \(\pmin(v)\ge b_0\), its left endpoint. A discrepancy requires
+a prime factor of \(v\) in \([b_0,p)\). There are at most \(H_1\) candidate
+integers there, each at least \(D\), and at most \(3M/D\) multiples of
+each. Thus replacement costs at most \(6k H_1/D\) in one range.
+
+In a block of \(\ell\) primes apply Cauchy in \(v\), now dropping the common
+mask after squaring. The off-diagonal (24) satisfies
+\[
+ k/(4D)\le T_{pp'}\le k^{B-1+.009}/D .
+\]
+For \((R_0,s)=(r,t)\) the upper condition in (17) follows from
+\[
+ (r+2)(1-\rho)+\rho-4c>B-1+.009 .
+ \tag{26}
+\]
+Indeed \(D(k/D)^{r+2}\) is smallest when \(D=z\); (26) holds at \(r=6,7,8\)
+and both sides then have equal slope. The lower condition follows from
+\(D\le z\). The diagonal and off-diagonal terms now give the block bound
+\[
+ 3M\sqrt\ell+\sqrt{1536}\,M k^{-t/2}\ell.
+\]
+There are at most \(2D/H_1\) blocks and at most \(2D\) primes per range,
+so \(\sum\sqrt\ell\le2D/\sqrt{H_1}\). Also
+\(\sum M\ell\le 2k\sum_{U\le p\le z}1/p<6k\) over all blocks by (16).
+With replacement included the total is at most
+\(20L k^{1-.004}+240k^{1-t/2}\).
+
+Consequently the high-frequency bound divided by \(k/L\) is at most
+\[
+ 512 L^2\ee^{-4w}+100 L^3\ee^{-2w}
+ +20L^2\ee^{-.004L}+240 L\ee^{-w},\qquad w=tL/2 .
+ \tag{27}
+\]
+Each term decreases for \(L\ge L_r\). At \(r=6,7\) the initial \(w=34.375\).
+For \(u=r-8\ge0\), \(L_r\le80000\ee^{.75u}\) and
+\(t L_r/2\ge34.375+1.71u\). The first, second and last terms therefore
+have a common upper envelope obtained by inserting \(L=80000,w=34.375\);
+for the third use \(L=22000\). Their sum is below \(2.262\cdot10^{-8}\).
+This proves (22).
+
+\newpg
+\subsection{From cancellation to a contradiction}
+On the circle let \(\delta=1/2000\), and let \(f_0\) be the convolution of
+\(\operatorname{sgn}(\cos 2\pi x)\) with the uniform probability density on
+\([-\delta,\delta]\). Write \(h(x)=(1-\|x\|_{\R/\Z}/(2\delta))_+\),
+\(E(x)=4[h(x-1/4)+h(x-3/4)]\), and
+\[
+ W(q)=f_0(A/q)f_0(B_0/q)+E(A/q)+E(B_0/q).
+\]
+For \(q\in J\), \(0\le1/4-k/(2q)\le1/4-1/4.004<\delta\).
+If either center divided by \(q\) lies within \(\delta\) of a square-wave
+jump, its \(E\) is at least 2. Otherwise (10) at a prime forces equal
+unsmoothed signs, unchanged by the convolution. Thus \(W\ge1\) at primes
+in a collision, and always \(W\ge-1\).
+
+Use Fourier coefficients \(\widehat f(j)=\int_0^1 f(x)e(-jx)\,dx\).
+Integration gives only odd modes for \(f_0\), with magnitude at most
+\(\frac2{\pi|j|}\min(1,(2\pi|j|\delta)^{-1})\).
+The hat is a normalized convolution of two indicators of \([-\delta,\delta]\),
+so \(\widehat h(j)=2\delta(\sin(2\pi j\delta)/(2\pi j\delta))^2\), interpreted
+by continuity. Its coefficients are nonnegative with sum \(h(0)=1\).
+Both series are absolutely convergent and equal the continuous functions
+(for example by the elementary Fej\'er averages). Therefore
+\[
+ \|\widehat f_0\|_1
+ \le\frac4\pi(1+\tfrac12\log1000)+\frac2{\pi^2\delta\,1000}<7,\quad
+ \|\widehat E\|_1\le8,\qquad \widehat E(0)=16\delta .
+\]
+Here \(\sum_{j=1}^N(2j+1)^{-1}\le\frac12\log(2N+1)\) by integration.
+Cut at \(|j|\le H_0\); the two uniform tail bounds are
+\(T_f=2/(\pi^2\delta H_0)\) and \(T_E=8/(\pi^2\delta H_0)\).
+The pointwise cost for \(W\) is at most \(2T_f+T_f^2+2T_E\).
+
+Every retained frequency has magnitude at most
+\(H_0(A+B_0)\le4H_0 k^B\le k^{B+.001}\).
+The coefficient norm for the nonexceptional frequencies is bounded by
+\(7^2+2\cdot8=65\). Apply (22) except where \(|h_1 A+h_2 B_0|<k^{1+\eta}\);
+nonconstant individual hat modes cannot be exceptional by (11).
+
+\newpg
+\subsection{One exceptional direction}
+For two exceptional index pairs \((h_1,h_2)\), \((h'_1,h'_2)\), eliminate
+\(B_0\) from the two small linear combinations. Then
+\[
+ |h_1 h'_2-h'_1 h_2| A < 2H_0 k^{1+\eta}<A.
+\]
+The determinant is an integer and must vanish. All exceptional pairs thus
+lie on a single line if there are any. Since both indices in the product
+are odd and nonzero, a primitive pair on the line can be written \((u,-v)\)
+with \(u,v>0\) odd and coprime. Equal or reversed sizes \(u\le v\) are
+impossible since \(B_0-A=d>k^{1+\eta}\). Also \(u<3v\) since
+\(B_0/A<2.8\) and \(A>2H_0 k^{1+\eta}\). Consequently \(v\ge3,\ u\ge5\).
+
+Bound every odd multiple of this direction absolutely, including its negative.
+The total possible contribution per rough number is at most
+\[
+ \frac8{\pi^2 uv}\sum_{j\ge0}\frac1{(2j+1)^2}
+ <\frac{8\cdot1.25}{15\pi^2}.
+ \tag{28}
+\]
+The series is below \(1.25\) by keeping \(j=0,1,2,3\) and bounding
+the rest by \(\int_3^\infty(2x+1)^{-2}\,dx=1/14\).
+Including the two constant hat modes and the truncation error gives
+\[
+ 32\delta+\frac{10}{15\pi^2}+2T_f+T_f^2+2T_E<.087 .
+\]
+This is the only step at which a near resonance is paid for without cancellation.
+In particular there is no assumption that each mixed Fourier mode is small.
+
+Let \(P,C_0\) count the primes and composites in \(\mathcal R\). Summing the two
+pointwise bounds and using (22) gives
+\[
+ P-C_0\le\sum_{q\in\mathcal R}W(q)
+ \le .087(P+C_0)+65\cdot10^{-7} k/L.
+\]
+But the lower bound \(P\ge .999\nunit\) and upper bound \(C_0\le .82\nunit\)
+leave a strictly positive excess, in units of \(k/L\), of at least
+\[
+ .002\bigl(.913\cdot .999-1.087\cdot .82\bigr)-65\cdot10^{-7}
+ =.000034994 .
+\]
+This contradiction finishes Theorem A. Only the estimate (22) must be replaced
+to change the height range; the window, the occupancy test and (28) do not
+depend on the differencing depth.
+\newpg
+\section{An explicit growing exponent}\label{sec:moment}
+\claim{Theorem B}{Let \(B\ge8\) be real. If \(L\ge10^9B^2\log(2B)\), a
+collision with \(m\le k^B\) is impossible. In particular, if \(L\ge10^{15}\),
+we may exclude
+\[
+ m\le \exp\!\left(\frac{L^{3/2}}{\sqrt{10^9\log L}}\right).
+ \tag{29}
+\]}
+For the last assertion take \(B=\sqrt{L/(10^9\log L)}\). Then \(B\ge8\)
+and \(2B\le L\), by the comparisons at \(10^{15}\) and monotonicity.
+This avoids extrapolating (27) or using a mean-value theorem with a hidden
+degree-dependent constant. We prove the estimates needed for the double
+polynomial sum here; the method is in the tradition of Vinogradov and Korobov.\src{For context, see On digits of Mersenne numbers, \S\S2.4--2.5. Neither quoted lemma nor its constants are inputs here}{https://arxiv.org/html/2001.03380}
+
+\subsection{Moment estimate with explicit dependence on degree}
+Let \(h\ge19\) be an integer, \(D=h(h+1)/2,\ s=8h^2\).
+For a positive integer \(P\), let \(J_w(P)\) count the ordered solutions in
+\([1,P]\cap\Z\) of
+\[
+ \sum_{i=1}^{w}x_i^j=\sum_{i=1}^{w}y_i^j\qquad (1\le j\le h).
+\]
+By integration of \(e(\alpha n)\) over \([0,1]\) this is
+\(\int_{[0,1]^h}|f(\boldsymbol\alpha)|^{2w}\,d\boldsymbol\alpha\), with
+\(f=\sum_{x=1}^P e(\sum_{j=1}^h\alpha_j x^j)\).
+For \(1\le u\le8h\), define \(w=uh\) and
+\(E_u=D-(D-h)(1-1/h)^{u-1}\). We claim
+\[
+ J_w(P)\le h^{100h^3+40u h^2}\,P^{2w-E_u}.
+ \tag{30}
+\]
+For \(P\le h^{100h}\) the trivial bound suffices, since \(E_u\le D\le h^2\).
+At \(u=1\) the first \(h\) moments determine the unordered multiset by
+Newton's identities: with elementary symmetric coefficients \(\sigma_i\)
+and power sums \(s_i\), \(j\sigma_j=\sum_{i=1}^j(-1)^{i-1}\sigma_{j-i}s_i\)
+and \(\sigma_0=1\), by differentiating \(\prod_i(1+x_i T)\). This proves
+\(J_h(P)\le h!P^h\). Also \(E_{u+1}=(1-1/h)E_u+(h+1)/2\), so \(E_u\le uh\).
+
+\newpg
+\subsection{The induction step}
+Take \(w=s_0+h=(u+1)h\le8h^2\) and \(P>h^{100h}\). The number of tuples
+on one side with fewer than \(h\) distinct values is at most \(h^w P^{h-1}\):
+specify a list of \(h-1\) values and the choices from it. Cauchy on the
+moment fibers bounds solutions with either side exceptional by
+\(2h^wP^{h-1}\sqrt{J_w}\le J_w/2+2h^{2w}P^{2h-2}\).
+
+For the other solutions select \(h\) distinct coordinates on each side in
+at most \(w^{2h}\) ways. Fix \(h^3+1\) primes \(p\) in \((Y,2Y]\),
+\(Y=P^{1/h}\): (12) gives at least \(Y/(2\log(2Y))>h^3+1\) primes
+since \(Y>h^{100}\). The product of the nonzero differences within the two
+chosen sets has absolute value at most \(P^{h(h-1)}\). Fewer than \(h^3\)
+of these primes divide it, so some \(p\) makes both sets distinct modulo \(p\).
+Sum the upper counts for all choices and these primes.
+
+For one choice the count is \(\int |F|^2 |f|^{2s_0}\), with \(F\) the
+sum for an ordered \(h\)-tuple of residues distinct modulo \(p\) (coordinates
+still in \([1,P]\)). Splitting \(f\) into sums \(f_\xi\) on single residues
+and using \(|f|^{2s_0}\le p^{2s_0-1}\sum_\xi |f_\xi|^{2s_0}\), fix \(\xi\).
+Translation by \(-\xi\) preserves equality of the first \(h\) moments by the
+binomial theorem. For a fixed chosen tuple \(x\), the chosen tuple \(y\)
+therefore satisfies
+\[
+ \sum_{i=1}^h(y_i-\xi)^j\equiv\sum_{i=1}^h(x_i-\xi)^j\pmod{p^j}
+ \quad(1\le j\le h).
+\]
+Lift the right sides independently to residues modulo \(p^h\). There are
+\(p^{D-h}\) choices. For each choice, the moments modulo \(p\) determine
+the multiset by Newton's identities since \(p>h\), hence at most \(h!\)
+orders. To lift one order from \(p^a\) to \(p^{a+1}\), add \(p^a t_i\)
+to the coordinates. The coefficient matrix modulo \(p\) is
+\((j(y_i-\xi)^{j-1})_{j,i}\), with determinant \(h!\) times a Vandermonde,
+which is nonzero. There is at most one lift. Since \(p^h>P\), this bounds the
+number of chosen \(y\)'s by \(h!p^{D-h}\).
+
+For fixed chosen \(x,y\) the remaining count is at most
+\(\int |f_\xi|^{2s_0}\) by absolute values in the integral. Translating and
+dividing by the common step gives at most \(J_{s_0}(\lceil P/p\rceil)\).
+Indeed equality of all the moments is preserved in both directions under
+a common affine substitution with nonzero slope.
+
+\newpg
+\subsection{Closing the moment estimate}
+Combining the preceding counts gives
+\[
+ \begin{split}
+ J_w(P)\le{}&4h^{2w}P^{2h-2}\\
+ &+2w^{2h}(h^3+1)h!P^h\max_{Y<p\le2Y}
+    p^{2s_0+D-h}J_{s_0}(\lceil P/p\rceil).
+ \end{split}
+\]
+Here the maximum is over primes in the indicated interval. Use (30) for
+\(s_0=uh\), \(p\le2P^{1/h}\) and \(\lceil P/p\rceil\le2P^{1-1/h}\).
+The exponent of \(P\) in the second term is
+\[
+ h+(2s_0+D-h)/h+(1-1/h)(2s_0-E_u)=2w-E_{u+1}.
+\]
+The first term has exponent \(2h-2\le w\le2w-E_{u+1}\). Beyond the
+induction constant the second coefficient is bounded by
+\(h^{33h^2+7h+5}\): the powers of 2 from the two scale changes cost
+at most \(2^{4s_0+D-h}\le h^{33h^2}\), \(w^{2h}h!\le h^{7h}\), and
+\(2(h^3+1)\le h^5\). Together with \(4h^{2w}\) this costs less than
+\(h^{40h^2}\). This proves (30).
+
+At \(u=8h\), the remaining loss in the exponent is at most
+\(\tfrac12 h^2\exp(-8+1/h)<.001 h^2\), so
+\[
+ J_s(P)\le h^{500h^3}P^{2s-D+.001h^2},\qquad s=8h^2.
+ \tag{31}
+\]
+
+\subsection{A bilinear operator bound}
+For real \(\xi_j\) put \(S=\sum_{1\le u,v\le P} e(\sum_{j=1}^h \xi_j u^jv^j)\).
+Write \(R_j=sP^j\) and let \(V_j\) be the \(R_j\)-by-\(R_j\) matrix
+\((e(\xi_j xy))_{x,y=1}^{R_j}\). With Euclidean operator norms,
+\[
+ |S|^{s^2}\le P^{2s(s-1)} J_s(P)\prod_{j=1}^h\|V_j\|.
+ \tag{32}
+\]
+Indeed the first application of H\"older gives
+\(|S|^s\le P^{s-1}\sum_u|\sum_v e(\cdots)|^s\).
+Choose a phase for each \(u\) to convert the modulus to the \(s\)-th power
+of the complex sum. On expansion the \(v\)-tuples group by their moment
+vector \(z\), with multiplicity \(\nu(z)\), say. Thus the remaining expression
+is bounded by \(P^{s-1}\sum_z\nu(z)|f_z|\), where \(f_z\) is the resulting
+weighted sum on \(u\), with phase \(\sum_j\xi_j u^j z_j\).
+
+\newpg
+\subsection{How many coefficients save a power?}
+Raise this last bound to power \(s\), and apply H\"older with
+\(\sum_z\nu(z)=P^s\). This costs another \(P^{s(s-1)}\). Choose phases
+at \(z\) to expand \(|f_z|^s\) as before. The resulting bilinear form
+has matrix \(\bigotimes_j V_j\); both coefficient vectors are bounded
+coordinatewise by \(\nu\), of squared Euclidean norm \(J_s(P)\).
+Applying each \(V_j\) along its coordinate and summing squares in the
+others proves (32).
+
+Trivially \(\|V_j\|\le R_j\). For \(R=R_j\), \(0<\alpha=|\xi_j|\le1\),
+the maximum absolute row sum of \(V_j^*V_j\) is at most
+\[
+ \sum_{|m|<R}\min(R,1/(2\|m\alpha\|_{\R/\Z}))
+ \le (2R\alpha+2)\bigl(2R+\alpha^{-1}(1+\log(2R))\bigr).
+ \tag{33}
+\]
+Use \(R\) at zero distance. The first bound is the geometric sum formula.
+Group by the nearest integer to \(m\alpha\), breaking ties consistently.
+There are at most \(2R\alpha+2\) groups. On each side of its integer the
+first point costs at most \(R\); successive distances increase by at least
+\(\alpha\), giving the harmonic sum bound. The row sum bounds the largest
+eigenvalue by using a largest coordinate of an eigenvector.
+
+Take \(M\ge k^{11/16}\), \(k^{.079}\le T\le k^{B+.001}\), and let
+\(a=\log T/\log M\le1.5B\). First assume \(a>8\). Set
+\[
+ h=\lceil2a+2\rceil,\qquad P=\lfloor M^{1/4}\rfloor,\qquad
+ \xi_j=(-1)^j TM/x^{j+1}\quad(M\le x\le3M).
+\]
+Then \(19\le h\le2.4a\), \(\log M\ge1000\), and
+\(\log M\ge3\cdot10^6 a\log(3a)\); for the latter use
+\(\log(4.5B)\le2\log(2B)\) and the hypothesis on \(L\).
+For \(1.2a\le j\le1.6a\) we have
+\[
+ \alpha\le M^{-.2a},\qquad R_j\ge M^{.25a},\qquad
+ R_j^2\alpha\ge M^{a-j/2}/(3\cdot12^j)\ge M^{.15a}.
+\]
+These follow from \(P\ge M^{1/4}/2\) and the lower bound \(M^{a-j}/3^{j+1}\)
+for \(\alpha\). In particular \(1.6\log12+\log(3)/8<.05\log M\).
+
+\newpg
+\subsection{A uniform single-variable gain}
+Divide (33) by \(R_j^2\). Since \(\log R_j\le a\log M\)
+(\(s\le47a^2,\ j\le1.6a\)), the result is at most
+\[
+ 12(1+\log2+a\log M)\,M^{-.15a}\le M^{-.12a}.
+\]
+For the last comparison put \(w=a\log M\ge8000\); \(12(1+\log2+w)<\ee^{.03w}\)
+at the endpoint and the ratio decreases thereafter. Thus
+\(\|V_j\|/R_j\le M^{-.06a}\) for at least \(.4a-1\ge .25a\) integer indices.
+Taking the trivial bound for the remaining indices in (32) and using (31),
+\[
+ \left(\frac{|S|}{P^2}\right)^{s^2}
+ \le h^{500h^3}s^h P^{.001h^2}M^{-.015a^2}
+ \le M^{-.01a^2}.
+\]
+Indeed \(s\le h^3\), so the first two factors have logarithm at most
+\(501 h^3\log h\le7000 a^3\log(3a)\). Their combined loss with the
+\(P\)-factor, divided by \(a^2\log M\), is at most
+\(7000/(3\cdot10^6)+2.4^2/4000<.004\).
+As \(s^2\le2200 a^4\), this gives \(|S|/P^2\le M^{-1/(250000a^2)}\).
+
+For each \(1\le u,v\le P\), shifting a sum over an interval \(I\subset[M,3M]\)
+by \(uv\) costs at most \(2P^2\) at the ends. Average these shifts and use,
+at each integer \(x\in I\), the degree \(h\) geometric expansion
+\[
+ \frac{TM}{x+uv}=\frac{TM}{x}+\sum_{j=1}^h\xi_j u^jv^j+\mathcal E,
+ \qquad |\mathcal E|\le T(P^2/M)^{h+1}\le M^{-3/2}.
+\]
+The exponential changes by at most \(2\pi|\mathcal E|\). Thus the sum is
+bounded by \(2\sqrt M+6\pi/\sqrt M+3M M^{-1/(250000a^2)}\). In particular,
+putting \(\sigma=1/(10^6 B^2)\), we have
+\[
+ \left|\sum_{x\in I}e(TM/x)\right|\le512M k^{-\sigma}.
+ \tag{34}
+\]
+Here \((11/16)/(250000\cdot1.5^2)>10^{-6}\).
+For \(a\le8\), apply (17) with \(R_0=7,s=\sigma\); then
+\(k^{2\sigma}\le k^{.079}\) and \(M^8\le M^9 k^{-510\sigma}\).
+This covers every required \(T\), with the negative case by conjugation.
+
+\newpg
+\subsection{Insertion in the rough sum}
+Use the free sum and (23) for \emph{all} crossing terms. For
+\(T_0=|X|/k\ge k^{.1}\), (34) applies directly to the free sum and to
+every pair with \(h=|d-d'|\ge D k^{-.02}\). In fact
+\(k^{.079}\le T_{dd'}\le T_0\le k^{B+.001}\). The diagonal and closer
+pairs are paid for as in \S2.7. The calculation there, with \(2t\)
+replaced by \(\sigma\), gives after division by \(k/L\)
+\[
+ 512L^2\ee^{-\sigma L}+100L^3\ee^{-\sigma L/2}.
+ \tag{35}
+\]
+No prime-block replacement is needed here. Both terms decrease on
+\([L_0,\infty)\), \(L_0=10^9 B^2\log(2B)\), because
+\(\sigma L_0/2=500\log(2B)>3\). For \(B\ge8\),
+\(L_0\le(2B)^{11}\) by checking 8 and differentiating the ratio.
+Consequently (35) is at most \(612(2B)^{33-500}<10^{-7}\).
+The low-frequency estimate, (11), and the Fourier argument of \S2 are
+unchanged. This completes Theorem B.
+
+\subsection{What the exponent gain does not cover}
+The advantage of (34) is the inverse square of \(B\) rather than an
+exponential loss in the differencing order. The larger numerical threshold
+makes Theorem A the relevant result at the two fixed height bands. The
+growth in (29) is faster than every fixed power of \(k\), since
+\(\sqrt{L/(10^9\log L)}\) tends to infinity, but is far smaller than
+\(k^{2k^4}\). No overlap with the large-grid threshold is claimed.
+
+For a direct check on the requested small logarithmic floors, use just the
+last term of (27) at \(r=8\), evaluated outside the proved range. It equals
+\(240L\exp(-.11L/256)\).
+\begin{center}
+\begin{tabular}{@{}r r l@{}}
+\toprule
+\(L\)& Last term, rounded down & Required upper budget\\
+\midrule
+10.69 & 2\,553 & \(10^{-7}\)\\
+123.88 & 28\,190 & \(10^{-7}\)\\
+696.7273 & 123\,953 & \(10^{-7}\)\\
+696.73 & 123\,953 & \(10^{-7}\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+These figures are failed sufficient conditions, not lower estimates for
+the exponential sum. Neither the quoted high-girth floors nor the interval
+above \(k=43\,800\) follow by extrapolation.
+\newpg
+\section{Finite exclusions}\label{sec:finite}
+\claim{Theorem C (computer-assisted)}{There is no collision if
+\(5\le k\le46\) and \(x=2n+k+1<2^{43}\), with no separate restriction on
+\(m\). In particular this covers \(m\le k^{4+4\sqrt6/3}\) for these lengths,
+since \(2\cdot46^{7.266}+47<2^{43}\).}
+
+For each length let \(D=M_k/k\). For every prime with \(p^r\parallel D\),
+choose \(e\in[-r,r]\cap\Z\), assigning \(p^e\) to the numerator if \(e>0\)
+and \(p^{-e}\) to the denominator if \(e<0\). Discard \(b\le a\). By (4)
+this includes every collision, possibly many extra ratios. It gives
+\((\prod_{p^r\parallel D}(2r+1)-1)/2\) retained ratios, by inversion symmetry.
+For all 42 lengths direct multiplication gives \(D<3^k\), hence \(y<3x\).
+For \(x<4096\) it suffices to test blocks up to \(y<3\cdot4096\).
+The programs use LCM keys and prime-exponent vectors, respectively, storing
+the earliest occurrence; an earlier match can only improve disjointness.
+
+\subsection{Integer outer strip for the rest}
+Use (9) and put
+\[
+ S=2^{96},\quad T=\floor{S\xi}+1,\quad w=Tx-Sd,\quad
+ \tau=1+2\floor{T/2^{76}}/2^{20},\quad
+ G=\floor{\frac{k^2-1}{12}(\tau-\tau^{-1})}.
+\]
+For \(4096\le x<2^{43}\), every collision satisfies
+\[
+ w\ge0,\qquad B_-=\max(0,G-1)S\le xw\le (G+2)S=B_+ .
+ \tag{36}
+\]
+Indeed \(f<580\), even using \(k\le48\) and \(\lambda<3\) in (9).
+Also \(C-f<1/20\), \(f-C\le e_0f<1/10\), and
+\(0<xw/S-f\le x^2/S<1/1000\).
+Replacing \(\lambda\) by \(\tau\) changes \(C\) by less than
+\(48^2/(6\cdot2^{19})<1/1000\), by the derivative bound on \([1,\infty)\).
+This proves (36) even at an integral endpoint. For \(2^j\le x<2^{j+1}\),
+\(12\le j\le42\), use \(W=B_+/2^j<S\) as an outer bound for \(w\).
+Both programs test \(x\equiv k+1\pmod2\), \(d\ge k\), and (36).
+
+\newpg
+\subsection{First enumeration: successive strip returns}
+The program \code{strip.cpp} computes \(\lfloor S\lambda\rfloor\)
+by taking the integer \(k\)-th root of \(\lfloor bS^k/a\rfloor\).
+Subtract \(S\), divide by two rounding down, and add one to get \(T\).
+Use the lattice of pairs \((x,Tx-Sd)\) with \(x,d\in\Z\); the starting basis
+is \((1,T),(1,-(S-T))\), with \(0<T<S\) checked for every ratio.
+
+Write the current basis as \(A=(a_1,u), C_1=(b_1,-v)\), where \(a_1,b_1>0\)
+and \(u,v\ge0\). While \(\max(u,v)>W\) and \(\min(u,v)>0\), add the other
+vector to the one with larger absolute remainder. Batch up to the first
+crossing of \(W\) or change of order, whichever comes first. For instance
+at \(u\ge v\) use
+\(\min(\lfloor u/v\rfloor,\lceil(u-W)/v\rceil)\) additions.
+The lattice is unchanged, \(u+v\) decreases, and \(u+v>W\) is preserved:
+each single update makes the new sum the previous larger remainder.
+The basis may be reused when \(W\) decreases.
+
+Starting at \((0,0)\), at height \(w\in[0,W]\) take the step
+\[
+ \begin{cases}
+ A & w+u\le W,\\
+ C_1 & w+u>W,\ w\ge v,\\
+ A+C_1 & \text{otherwise}.
+ \end{cases}
+ \tag{37}
+\]
+If \(u,v\le W\), each prescribed step stays in the strip. Any forward
+displacement \(iA+j'C_1\) to another point in it has \(i,j'\ge0\).
+Both nonpositive is impossible, and opposite nonzero signs would change
+the height by at least \(u+v>W\). A pure step is possible only in its
+legal case, and both cannot be legal together. A mixed step is at least
+as long horizontally as the sum. Hence (37) reaches the next point.
+If one remainder vanishes before reduction finishes, the other exceeds
+\(W\) and only the zero-remainder step is possible. At a fixed horizontal
+coordinate the strip contains at most one lattice point since \(W<S\).
+
+The program keeps the \(d\)-coordinates with the steps. Saturation of a step
+at \(2^{43}\) cannot lose a visited point: a forward step using it already
+exits the search and subsequent updates only increase the horizontal
+coordinate. The untruncated \(d\)-steps are between zero and their
+horizontal steps. In a batched addition with multiplier below \(2^{43}\)
+the products fit in 128 bits, and \(xw<2B_+\) on the dyad. The two local
+implications behind (37) are formalized in \code{legalStep} and \code{leastStep}.
+
+\newpg
+\subsection{Second enumeration: determinant rows}
+The independent \code{rows.cpp} computes \(D\) by iterated LCM, then
+precomputes each prime-power factor of \(\lambda\) by integer bisection at
+scale \(2^{160}\), rounding down. It multiplies these factors with downward
+rounding after every multiplication. All exact partial products, including
+any suffix, are at most \(D^{1/k}<3\). Each factor rounding and multiplication
+rounding thus introduces at most four units at that scale before propagation,
+amplified by at most three. There are fewer than 24 factors, so 2048 units
+are more than sufficient for a one-sided enclosure. If its endpoints give
+different floors at scale \(S\), an exact integer power comparison decides.
+
+For \(L_0=2^j\), take consecutive continued-fraction columns
+\((p,q),(p_0,q_0)\) of \(T/S\), the first the latest with \(q\le L_0\);
+use the exact last column if reached. Their determinant is \(\pm1\).
+Write \(e=Tq-Sp\); then \(|e|L_0\le S\). Indeed the next column has
+denominator \(>L_0\), its signed error has opposite sign or vanishes, and
+the determinant gives \(|e|q_{\rm next}\le S\). The facts about the columns
+follow from the Euclidean division recurrence, which alternates the signed
+remainders and multiplies the determinant by \(-1\).
+
+On row \(r_0=px-qd\) the necessary restrictions become
+\[
+ qB_-/(2L_0)\le qw=ex+r_0S\le qB_+/L_0,\qquad px\equiv r_0\pmod q .
+\]
+The extreme values of \(ex\) occur at the dyadic endpoints. These give a
+finite range of rows by ceiling and floor; invert \(p\) by the determinant,
+and traverse the resulting progression, imposing parity. Clipping by the
+two linear inequalities, or testing them directly, gives the same superset
+of (36). Within it \(0\le w<S\), so \(w\) is the low 96 bits of \(Tx\)
+and \(d=(px-r_0)/q\). No first-return routine is used.
+
+The row endpoints involve products bounded by \(B_++2S<2^{106}\).
+The products \(px,pq_0\) have fewer than 87 bits. In an accepted outer
+strip \(xw<2B_+\); only the low-bit computation uses unsigned wraparound.
+The ratio products check for overflow before multiplication. In both
+enumerations the numerator defining \(G\) is bounded by
+\(48^2\cdot 8\cdot 2^{40}<2^{64}\).
+
+\newpg
+\subsection{Independent tests of candidates}
+The exponent of 2 in (1) is periodic modulo 64 for these lengths. The
+first program computes it by the floor counts and the second by subtracting
+the maximum valuation from the sum. The next filter is the product identity
+in (4), modulo \(65\,521\) and \(1\,000\,003\), respectively. The first
+finishes by computing both LCMs; the second checks exact polynomial equality
+and the remaining defect exponents. Only primes \(p<k\) can contribute
+to a defect. Negative controls in the sense of extra candidate ratios are
+not taken as evidence of exhaustive coverage: that comes from (4) and (36).
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\(k\) & Ratios & In (36) & Dyadic pass & Equal LCMs\\
+\midrule
+5 & 7 & 190 & 42 & 0\\
+6 & 4 & 114 & 34 & 0\\
+7 & 22 & 604 & 117 & 0\\
+25 & 16\,402 & 522\,596 & 58\,041 & 0\\
+46 & 9\,300\,217 & 297\,490\,981 & 33\,059\,940 & 0\\
+\midrule
+5 through 46 & 48\,957\,666 & 1\,566\,094\,946 & 170\,957\,462 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two programs agree per length in all displayed columns. After the
+different modular tests, they have 2\,708 and 192 hits, respectively.
+The second has zero exact product equalities among those hits. The separate
+small-start searches have zero disjoint collisions. These are execution
+results, not deductions from a random model. The logs and the two complete
+algorithms are in the archive.
+
+\subsection{A prime-gap sieve for many lengths at once}
+\claim{Theorem D (computer-assisted)}{For \(47\le k\le513\), there is no
+collision with \(m\le5k^4\). For \(k\ge514\) the same sieve already excludes
+\(m\le346\,289\,612\,805\).}
+Let \(c=5,\ K_*=513,\ V=cK_*^4\). Run through consecutive primes \(p<p'\)
+with \(p\le V\); write \(g=p'-p\). A collision with \(m\le V\) must have
+\(p\le m<m+k<p'\) in one such gap by (5) and upper prime exclusion.
+With \(K\) the least integer at least 47 satisfying \(p\le cK^4\), a candidate
+covered by the first assertion requires \(K\le k\le K_*\). It suffices to
+scan the starts
+\[
+ p\le m\le p'-K-1\quad\text{for each gap with } g>K.
+ \tag{38}
+\]
+Some extra starts with \(m>ck^4\) can be included harmlessly.
+
+\newpg
+\subsection{Two ways to rule out a gap}
+\claim{Intersection of intervals}{In \code{gapcover.cpp}, partition (38)
+into runs \([l,h]\) of at most \(\lfloor K/4\rfloor+1\) starts. For any
+candidate in the run, \(k\le G=\min(K_*,p'-1-l)\). Each integer in
+\([h+1,l+K]\) belongs to every upper block in the run.}
+By sieving the gap interior with primes up to \(\sqrt{p'}\), obtain the
+largest prime power dividing each such integer, including any remaining
+prime. Start with \(1\le n\le h-K\). For every obtained power \(q>G\),
+intersect the remaining set of possible \(n\)'s with
+\[
+ \bigcup_{t\ge1,\ tq\le h}[tq-G,tq-1].
+\]
+Indeed \(q\) must hit the lower block by prime-power transfer. For a
+surviving interval \([a_0,b_0]\) it suffices to try
+\(a_0<tq\le\min(h,b_0+G)\). Every run emptied without splitting or fallback.
+
+\claim{Prime anchors}{In \code{gapanchors.cpp}, use an independent segmented
+sieve on the odd numbers, starting composite marks at prime squares, and
+binary search for \(K\). For each start separately take the largest prime
+factor of each of \(m+1,\ldots,m+K\) by trial division and a small-factor
+table, and write \(P\) for the largest of these primes. Now use
+\(G=\min(K_*,p'-1-m)\).}
+For every multiple \(v\le m\) of \(P\) that might hit the lower block,
+every one of the \(K\) prime factors must have a multiple in
+\([\max(1,v-G+1),\min(m,v+G-1)]\), since two entries of a block of length
+at most \(G\) are at distance at most \(G-1\). No anchor passed this test.
+The programs do not assume primality of the moduli used in the strip search.
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Quantity & Smaller control run & Main run\\
+\midrule
+\((c,K_*)\) & \((1,463)\) & \((5,513)\)\\
+\(V\) & 45\,954\,068\,161 & 346\,289\,612\,805\\
+Primes through \(V\) & 1\,955\,147\,420 & 13\,565\,187\,457\\
+First prime beyond \(V\) & 45\,954\,068\,197 & 346\,289\,612\,827\\
+Maximum gap & 464 & 514\\
+Gaps in (38) & 50\,647 & 412\,839\\
+Starts in (38) & 697\,015 & 6\,471\,538\\
+Runs remaining / anchors passing & \(0/0\) & \(0/0\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+For each run the two lists of triples \((p,p',K)\) agree byte for byte.
+The maximum gap proves the second assertion of Theorem D.
+
+\newpg
+\subsection{Extension by scaling the prime-gap table}
+The next input is external: the published table of record-breaking gaps
+for left endpoints through \(4\cdot10^{18}\).\src{T. Oliveira e Silva, S. Herzog and S. Pardi, Empirical verification of the even Goldbach conjecture and computation of prime gaps up to \(4\cdot10^{18}\) (2014), Table 8, p. 2050}{https://www.ams.org/journals/mcom/2014-83-288/S0025-5718-2013-02787-1/S0025-5718-2013-02787-1.pdf}
+We checked both endpoints and the intervening compositeness of the 63
+tabulated jumps starting at gap 52, but did not recompute exhaustiveness
+to \(4\cdot10^{18}\). Below, \(P_*=3\,999\,999\,999\,999\,999\,887\)
+is a separately checked prime. Define
+\[
+ C(k)=
+ \begin{cases}
+ \text{left prime of the first record gap greater than } k,&514\le k<1476,\\
+ \lfloor k/1476\rfloor P_*,&1476\le k\le3\,000\,000.
+ \end{cases}
+ \tag{39}
+\]
+\claim{Theorem E (using the published table)}{There is no collision for
+\(514\le k\le3\,000\,000\) and \(m<C(k)\).}
+
+For \(514\le k<1476\), the upper block must contain a prime by construction.
+For \(k\ge1476\) this is also true for \(m<P_*\), since the maximum gap
+through the quoted endpoint is 1476. We can assume
+\[
+ t_0=\floor{k/1476}\ge2,\qquad P_*\le m<t_0 P_* .
+\]
+By (8), \(n>m/5\) and \(m+k<5n\); indeed \(m\ge P_*>20k\).
+Also \(n>10kt_0^2\), checked at the largest \(k\).
+
+For \(2\le x<P_*\), the next prime strictly above \(x\) is at most
+\(P_*\) and at most \(x+1476\), by the preceding prime and the table.
+Apply this to \(x=m/t_0\). The resulting prime \(q\) has
+\(m<t_0q\le m+k\). The lower block must contain a multiple of \(q\),
+with multiplier strictly below \(t_0\) since \(n+k\le m\). Thus
+\(n<(t_0-1)P_*\).
+
+Apply the same prime assertion to \(n/t\), for \(t=t_0-1,t_0\).
+Both arguments exceed 2 by the bound on \(n\). There are primes \(q_t\)
+with \(n+i_t=tq_t\), \(1\le i_t\le k\), and hence upper hits
+\(m+j_t=u_t q_t\). Consequently
+\[
+ 1<\frac{u_t}t=\frac{m+j_t}{n+i_t}<5,\qquad
+ \left|\frac mn-\frac{u_t}t\right|<\frac{5k}{n}.
+ \tag{40}
+\]
+
+\newpg
+\subsection{Excluding an integral slope}
+Distinct fractions in (40) differ by at least \(1/t_0^2\), which is
+greater than \(10k/n\). Thus they are equal. Their common reduced
+denominator divides two consecutive integers, so the slope is an integer
+\(h\in\{2,3,4\}\). Put \(b_0=m-hn=hi_t-j_t\); then \(-k<b_0<hk\).
+
+If a prime power \(q>(h+1)k\) divides \(n+i\), it must divide some \(m+j\).
+It then divides \(b_0+j-hi\), whose absolute value is below \((h+1)k\).
+Thus \(j=hi-b_0\), possible for at most \(\lceil k/h\rceil\) rows.
+For the other \(w\ge k-\lceil k/h\rceil\) rows every prime power is at most
+\((h+1)k\). Their LCM divides \(M_{(h+1)k}\). The subset version of (2)
+then gives
+\[
+ n^w<(k-1)!\,4^{(h+1)k}.
+\]
+But \(\log n>\log(P_*/5)>41,\ \log k<15,\ k\ge2952\) and
+\[
+ 41(1-1/h-1/2952)>15+1.4(h+1),\qquad \log4<1.4 .
+\]
+This contradicts even the upper bound \(k^k4^{(h+1)k}\), proving Theorem E.
+
+\claim{Power ranges}{For each row in the table, every integer \(k\) in
+the indicated interval has \(k^{a/b}<C(k)\). The check uses only integer
+comparisons \(v^a<C(v)^b\) at the last integer \(v\) of each constant stretch
+of (39) within the interval.}
+\begin{center}
+\begin{tabular}{@{}rrr@{\hspace{12mm}}rrr@{}}
+\toprule
+First \(k\)&Last \(k\)&\(a/b\)&First \(k\)&Last \(k\)&\(a/b\)\\
+\midrule
+514 & 55\,711 & \(17/4\) & 778 & 12\,774 & \(19/4\)\\
+514 & 139\,250 & \(4\) & 906 & 1\,111 & \(5\)\\
+514 & 2\,533\,310 & \(341/100\) & 1\,132 & 6\,931 & \(5\)\\
+514 & 2\,693\,512 & \(17/5\) & 1\,220 & 2\,410 & \(11/2\)\\
+652 & 25\,540 & \(9/2\) & 1\,476 & 1\,611 & \(29/5\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Since \(513^{1/4}<5\), Theorems C--E exclude \(m\le k^{17/4}\) throughout
+\(5\le k\le55\,711\), and \(m\le k^{3.41}\) through \(k=2\,533\,310\).
+Neither statement closes the full height range for these lengths.
+\newpg
+\section{A quantitative gcd grid}\label{sec:grid}
+\claim{Theorem F}{Let \(k\ge5\). In a collision, the following are necessary.
+\begin{itemize}
+\item If \(n\ge k^{6k}\), then \(R=b/a\) is not a rational \(d\)-th power
+for any divisor \(d>1\) of \(k\).
+\item If \(n\ge k^{2k^4}\), every \(u_{ij}\) from (7) exceeds one. In fact,
+with \(N=k(k-1)\),
+\[
+ u_{ij}\ge (n+i)^{1/N} k^{-3k-1-4/N}.
+ \tag{41}
+\]
+\item If \(n\ge k^{10k^4}\), put \(U_i=\log_k(n+i)\). Then
+\[
+ \bigl|\log_k g_{ij}-U_i/k\bigr|\le 2k\sqrt{U_i},
+ \qquad u_{ij}\ge (n+i)^{1/(2k)}k^{-6k}.
+ \tag{42}
+\]
+\end{itemize}}
+The estimates in (42) have different uses. The first is asymptotically
+sharper in the exponent for fixed \(k\); the second gives a simple lower
+bound throughout its range. A grid containing \(k^2\) large, pairwise
+coprime factors is a necessary condition, not a contradiction. For context,
+Julsgaard gives a branch-series construction for a full grid and asymptotic
+bounds at length seven.\juls{} Here both directions are obtained directly
+by integer linear systems. The construction also works at a multiple point.
+
+\subsection{The rational-power alternative}
+Suppose \(R=(b'/a')^d\) in lowest terms, \(d\mid k,\ d>1\), and put
+\(j=k/d\). Then \(a'<b'\le k^k\) by (4). Write the positive real root
+\[
+ P_k(t)^{1/d}=t^j\sum_{\ell\ge0} c_\ell t^{-\ell}
+ =Q(t)+E(t),\qquad Q(t)=\sum_{\ell=0}^{j}c_\ell t^{j-\ell}.
+\]
+The series is the product of the binomial series for \((1+i/t)^{1/d}\)
+over \(1\le i\le k\), convergent for real \(t>k\).
+We have \(|c_\ell|\le k^{2\ell}\): each binomial coefficient has absolute
+value at most one, the powers of the indices cost at most \(k^\ell\), and
+the weak compositions are encoded by nondecreasing words of length \(\ell\)
+on \(k\) letters. Also \(d^\ell\ell!c_\ell\in\Z\) by the multinomial formula.
+
+\newpg
+\subsection{The nonzero tail and irreducibility}
+Some \(c_r\ne0\) with \(j<r\le k\). Otherwise raising the truncation to
+the \(d\)-th power would give \(\prod_{i=1}^k(1+iz)\) through degree \(k\),
+and hence identically, impossible since its roots are simple. Take the
+first such \(r\). Then \(|c_r|\ge k^{-2k}\).
+
+For \(t\ge k^{6k}\) put \(v=k^2/t\le1/2\). The absolute ratio of the
+tail after the leading term to that term, either in \(E(t)\) or its
+termwise derivative, is at most
+\[
+ k^{4k}\sum_{h\ge1}(1+h)v^h\le6 k^{4k+2}/t<1 .
+\]
+Indeed the derivative multiplier relative to the first is
+\((r+h-j)/(r-j)\le1+h\), and the sum divided by \(v\) is at most its
+value 6 at \(v=1/2\). Hence \(|E(t)|\) is positive and strictly decreasing.
+Also \(|E(t)|\le2k^{2j+2}/t\) by summing from \(\ell=j+1\).
+
+In \(a'P_k(m)^{1/d}=b'P_k(n)^{1/d}\), clear the polynomial coefficients
+by \(D_0=d^j j!\le k^{2j}\). The difference of the two polynomial parts
+times \(D_0\) is an integer of absolute value at most
+\(4k^{k+4j+2}/n<1\) if \(n\ge k^{6k}\), since \(j\le k/2\).
+It must vanish, forcing \(a'|E(m)|=b'|E(n)|\), impossible. This proves the
+first assertion of Theorem F.
+
+In the other case \(T^k-R\) is irreducible over \(\Q\). If it had a monic
+rational factor of degree \(0<r<k\), the absolute value of the constant
+coefficient would equal \(R^{r/k}\), since all complex roots have modulus
+\(R^{1/k}\). Rationality then forces \(k/\gcd(k,r)\) to divide every prime
+valuation of \(R\), the excluded alternative since \(R>0\).
+
+Put \(F_i(Z)=\prod_{a_0=1}^k(Z+a_0-i)\). A cell \((i,j)\) gives
+\[
+ F(Z,W)=aF_j(W)-bF_i(Z),\quad F(n+i,m+j)=0.
+ \tag{43}
+\]
+The top homogeneous part \(aW^k-bZ^k\) is irreducible by the preceding
+argument (it has no factor \(Z\)). Thus \(F\) is irreducible by taking
+top parts of any factorization. Its order at \((0,0)\) is one because
+each univariate factor has a simple zero there.
+
+\newpg
+\subsection{Small integer polynomials and the exceptional zeros}
+For a polynomial \(P\) let \(\|P\|_1\) be the sum of the absolute values of
+its coefficients. It is submultiplicative by expansion and the triangle
+inequality. We use two elementary facts throughout.
+
+\claim{Box count}{Suppose \(m_0\) unknowns obey \(r_0\) homogeneous integer
+linear equations with sums of absolute coefficients at most \(H\), and
+\(\Delta=m_0-r_0>0\). If \(B\ge1\) is an integer with
+\(B^\Delta\ge(2H+1)^{r_0}\), there is a nonzero integral solution with
+every coefficient of absolute value at most \(B\).}
+The \((B+1)^{m_0}\) inputs with coordinates in \([0,B]\cap\Z\) give at most
+\((2HB+1)^{r_0}<(B+1)^{m_0}\) outputs. Subtract two inputs giving the
+same output. Rows can be redundant; the bound uses their count, not a
+generic-rank hypothesis.
+
+\claim{Elimination bound}{Let \(F\in\Z[Z,W]\) be irreducible over \(\Q\),
+of total degree and \(W\)-degree \(k\), with constant nonzero leading
+coefficient in \(W\) and norm \(H\). Let \(P\in\Z[Z,W]\) have \(W\)-degree
+at most \(N\), norm at most \(C\), and not be divisible by \(F\).
+Then \(P(Z,W)\ne0\) at every zero of \(F\) with
+\[
+ |Z|>1+H^N C^k .
+ \tag{44}
+\]}
+Here and below polynomial divisibility means over \(\Q\). In \(\Q(Z)[W]\)
+the two polynomials are coprime: clearing a common factor of \(F\) would
+give a factorization over \(\Q[Z,W]\) by the primitive polynomial lemma.
+For this lemma one can clear denominators and take contents in \(\Q[Z]\):
+products of primitive polynomials stay primitive by reducing at any
+irreducible divisor of the content. Division by the constant leading
+coefficient of \(F\) introduces no polynomial denominator.
+
+For \(e=\deg_W P\), take the coefficient matrix of
+\((U,V)\mapsto UF+VP\) with \(\deg_W U<e,\ \deg_W V<k\).
+It is square and injective over \(\Q(Z)\), since \(F\mid VP\) implies
+\(F\mid V\). Its determinant is a nonzero polynomial in \(\Z[Z]\) of
+norm at most \(H^e C^k\): the determinant expansion is bounded by the
+product of the column sums of norms. Any common point makes the specialized
+image vanish upon evaluation at \(W\), so its \(Z\)-coordinate is a root.
+At modulus \(>1+H^N C^k\) the nonzero leading term of the determinant
+dominates the rest. This also handles \(e=0\).
+
+\newpg
+\subsection{Lower bound by a truncated product}
+Let \(F\) be as in (44), of order \(\ell\ge1\) at the origin, meaning
+that its lowest nonzero total degree is \(\ell\). Fix integers \(s\ge1\),
+\(N\ge k+s\). Seek a polynomial \(T\) supported on
+\[
+ 0\le i,j<N,\qquad N-\ell\le i+j\le2N-s-k
+\]
+such that all coefficients of \(FT\) inside the square \(0\le i,j<N\)
+vanish. Only rows of total degree \(N\) through \(2N-s\) need be imposed.
+In particular none of the forced zero low degrees needs to be paid for
+in the box count. The numbers of unknowns and rows, and their difference, are
+\[
+ \begin{split}
+ m_0&=N^2-\binom{N-\ell+1}{2}-\binom{k+s-1}{2},\\
+ r_0&=\binom N2-\binom{s-1}{2},\\
+ \Delta&=\ell N-\binom{\ell}{2}-ks-\tfrac12k(k-3).
+ \end{split}
+ \tag{45}
+\]
+The two subtractions in \(m_0\) count opposite triangular corners. The
+high corner is counted by replacing each coordinate by \(N-1\) minus that
+coordinate. The same count for the output gives \(r_0\).
+
+Assume \(\Delta>0\) and take \(B^\Delta\ge(2H+1)^{r_0}\).
+Every row has norm at most \(H\); a nonzero \(T\) follows by the box count.
+Since \(FT\) has total degree at most \(2N-s<2N\), its two remaining parts
+cannot overlap. Write
+\[
+ FT=W^N P-Z^N Q,\qquad \deg P,\deg Q\le N-s,\qquad
+ \|P\|_1,\|Q\|_1\le C=N^2 B H .
+ \tag{46}
+\]
+If \(F\mid P\), then \(F\mid Q\) as \(F\nmid Z\), and \(T\) belongs to
+the ideal \((W^N,Z^N)\), impossible for a nonzero polynomial supported
+inside the square. Thus (44) applies to \(P\).
+
+At a positive integer zero with \(W\le AZ,\ A\ge1\) and (44), let
+\(g=\gcd(Z,W)\). By (46) and coprimality after division by \(g\),
+\((Z/g)^N\mid P(Z,W)\); this is \code{gcdExtraction} in Lean. Therefore
+\[
+ (Z/g)^N\le |P(Z,W)|\le C(AZ)^{N-s},\qquad
+ g^N\ge Z^s/(C A^N).
+ \tag{47}
+\]
+
+\newpg
+\subsection{Upper bound by a polynomial vanishing to high order}
+For this direction assume \(\ell=1\). Let \(k-1\le D<N\). Choose a
+polynomial \(H_0\) of total degree at most \(D\) and \(W\)-degree below
+\(k\), and another polynomial \(T\) of total degree at most \(N-2\).
+Require the coefficients of \(H_0-FT\) of total degree below \(N\) to vanish.
+There are
+\[
+ k(D+1)-\binom{k}{2}+\binom N2\ \text{unknowns},\qquad
+ \binom{N+1}{2}\ \text{rows}.
+ \tag{48}
+\]
+Indeed the number of \(Z\)-powers allowed at \(W^j\) in \(H_0\) is
+\(D+1-j\). The rows have norm at most \(H+1\), not just \(H\).
+Use \(B^{\Delta'}\ge(2H+3)^{N(N+1)/2}\), where
+\(\Delta'=k(D+1)-\binom k2-N>0\).
+
+The box count gives a nonzero pair. If \(H_0=0\) and \(T\ne0\), the lowest
+degree of \(FT\) would be \(1+\ord T\le N-1\), a contradiction. Hence
+\(H_0\ne0\), and \(F\nmid H_0\) by its \(W\)-degree. Its norm is at most
+\(N^2 B\), since its support fits in the square. Use the looser common
+bound \(C=N^2 B H\) in (44). At a zero as in (47), \(H_0(Z,W)\) is the
+value of \(H_0-FT\), whose monomials all have degree at least \(N\). Thus
+\[
+ g^N\mid H_0(Z,W),\qquad
+ g^N\le |H_0(Z,W)|\le C(AZ)^D .
+ \tag{49}
+\]
+This is a direct upper bound at the same cell. Subtracting the lower
+estimates for all the other cells of a row would compound the error.
+
+\subsection{Height of a translated grid equation}
+In (43), \(\|F_i\|_1\le i!(k+1-i)!\le k!\). For the latter inequality,
+the ratio of consecutive terms is \((i+1)/(k+1-i)\), so the maximum is
+at an endpoint. Also \(a,b\le M_k/k\le (k-1)!\). Hence
+\[
+ H\le2(k!)^2,\qquad 2H+3\le k^{2k}\quad(k\ge5).
+ \tag{50}
+\]
+Indeed \(k!\le k^k/k\) and \(4/k^2+3/k^{2k}<1\). We will take \(A=5\):
+by (8), \(W=m+j<5(n+i)\) for \(n\ge20k\). Also \(M_k\le4^k\le k^k\).
+
+\newpg
+\subsection{Constants for all lengths}
+First take \(s=1,\ N=k(k-1)\) in (45). Then \(\Delta=N/2\),
+\(r_0/\Delta=N-1\). By (50) use \(B=k^{2k(N-1)}\), so
+\(C\le k^{2kN+4}\). The base-\(k\) logarithm of \(1+H^N C^k\) is at most
+\[
+ 1+2kN+k(2kN+4)=1+2k^2(k^2-1)+4k<2k^4.
+\]
+For \(n\ge k^{2k^4}\), (47) now yields
+\(\log_k g\ge U_i/N-2k-1-4/N\). Subtract at most \(k\) for the baseline
+in \(u_{ij}\). This proves (41), which exceeds one since
+\(2k^4>(3k+1)N+4\).
+
+For the two-sided estimate take any multiple \(N\) of \(k\) at least \(2k^2\).
+Set \(s=N/k-k,\ D=N/k+k\). Both slacks in (45), (48) equal \(k(k+3)/2\).
+Both row counts are at most \(N(N+1)/2\), so
+\[
+ B=k^{\lceil 2N^2/k\rceil}
+\]
+works for both systems by \(k(N+1)\le(k+3)N\). Then
+\[
+ \log_k C\le 2N^2/k+1+2k+N/2\le 2.1N^2/k,
+ \quad \log_k(1+H^N C^k)<2.5N^2.
+\]
+Here \(2\log_k N\le N/2\) for \(N\ge50\) by monotonicity,
+\(1+2k\le N/2\), \(N\le N^2/(10k)\) and \(2kN\le N^2/5\).
+Equations (47) and (49) give, whenever \(U_i\ge2.5N^2\),
+\[
+ \left|\log_k g_{ij}-U_i/k\right|
+ \le kU_i/N+2.5N/k .
+ \tag{51}
+\]
+Taking \(N=2k^2\) proves the second bound in (42) after baseline removal.
+For the first, round \(\sqrt{U_i/2.5}\) down to a multiple of \(k\).
+The result is still at least \(2k^2\) and at least \(9/10\) of the
+unrounded value since that value is at least \(2k^2\). The right side of
+(51) is at most
+\(\sqrt{2.5}\,(10/9+1/25)k\sqrt{U_i}<2k\sqrt{U_i}\).
+This proves Theorem F, including its exceptional-zero cutoffs.
+
+For example, for any explicit \(\epsilon>0\), if
+\(U_i\ge\max(10k^4,4k^2/\epsilon^2)\) then
+\((n+i)^{1/k-\epsilon}\le g_{ij}\le(n+i)^{1/k+\epsilon}\).
+This is an implication about a putative point, not a height cutoff excluding it.
+\newpg
+\section{Large finite bounds at individual lengths}\label{sec:individual}
+\claim{Theorem G (computer-assisted)}{There is no collision in the following
+ranges. All three lines leave \(m\) unrestricted apart from disjointness.
+\[
+\begin{array}{ll}
+ k=5 & n\le2^{20\,800\,000},\\
+ k=7 & n\le2^{176\,000\,000},\\
+ k=6,8,9,10 & x=2n+k+1<2^{65537}.
+\end{array}
+\]}
+This theorem does not use a bound for abelian logarithms. It uses the search
+of Theorem C, two more searches up to a common bit threshold, and a small
+number of large integer matrices. Julsgaard's separate search at length
+seven reaches \(2^{134\,217\,728}\).\juls{} Our proof of Theorem G does
+not assume that computation.
+
+\subsection{Two coverings up to the common threshold}
+For \(k=7\) use \(U=X=x/2=n+4,\ V=Y=y/2=m+4\) and
+\(2^{42}\le U<2^{65536}\). For \(k=5,6,8,9,10\) use \(U=x,V=y\)
+and \(2^{43}\le U<2^{65537}\). Below these half-open ranges Theorem C
+applies. In each case \(D=M_k/k<2^k\), and \(\lambda<2\).
+With \(\theta=1/\lambda\), (9) gives
+\[
+ 0<U^2(\lambda-V/U)<c,\qquad 0<V^2(U/V-\theta)<c,
+ \quad c=\begin{cases}4&k=7,\\25&\text{otherwise}.\end{cases}
+ \tag{52}
+\]
+In doubled centers the upper bound from (9) is at most
+\((k^2-1)/(4(1-81/2^{86}))<25\); at seven divide the length-seven
+bound by four. The second error is the first times \(V/(\lambda U)<1\).
+
+For the direct search let \(z=\lfloor 2^f\lambda\rfloor/2^f\), with
+\(f=131104\) for seven and \(131110\) otherwise. Integer \(k\)-th
+roots give this floor. Use consecutive convergents \((p,q),(r,s)\)
+in reverse order of occurrence, with next denominator \(q'=tq+s\)
+and \(q\le U<q'\). The determinant \(ps-qr=\pm1\) and
+\(|p-zq|\le1/q'\) follow as in \S4.3. The code checks that the
+dyadic does not terminate too soon. Write
+\[
+ (U,V)=i(q,p)+j(s,r),\qquad w=pU-qV=j(ps-qr).
+ \tag{53}
+\]
+
+\newpg
+\subsection{Rows, endpoints and the two search logs}
+In (53),
+\[
+ w=(p-zq)U+qU(z-\lambda)+qU(\lambda-V/U).
+\]
+The first term has modulus less than one, the second lies in
+\([-2^{-32},0]\), and the third is in \((0,c]\).
+At seven the program loops over \(|j|\le6,\ -6\le i\le t+7\).
+Otherwise it loops over \(-3\le w\le28,\ -28\le i\le t+29\).
+These are supersets since \(0\le s\le q,\ q\le U<tq+s\).
+
+The inverse search starts from
+\(z'=(\lfloor 2^{131150}\theta\rfloor+1)/2^{131150}\).
+An integer Newton iteration proposes the floor, checked by both adjacent
+powers. For \(D_0\le V<2D_0\), take \(q\le D_0<q'\) for \(z'\) and
+write \((V,U)=i(q,p)+j(s,r)\). As above
+\[
+ |j|\le V/q'+qV|z'-\theta|+qV|\theta-U/V|<2+2^{-70}+c .
+\]
+Let \(h_0=\lfloor D_0/q\rfloor\). At seven the ranges
+\(|j|\le11,\ h_0-11\le i\le2h_0+13\) suffice. Otherwise use
+\(|j|\le28,\ h_0-28\le i\le2h_0+31\). These follow from
+\(h_0\le V/q<2h_0+2\). The dyads include \(V<2\max U+2\) up to
+the exclusive endpoint twice the upper limit on \(U\).
+
+The direct search uses modulus \(1\,000\,003\). The inverse uses
+\(262\,139\) at seven and \(524\,287\) otherwise. Direct products
+are cross-checked with products of paired factors. At seven the necessary
+identity is \(aF_7(V)=bF_7(U)\), \(F_7(T)=T(T^2-1)(T^2-4)(T^2-9)\);
+otherwise it is the corresponding identity in (8). Every in-range modular
+hit with the required separation is tested over \(\Z\). Off-range points
+and the zero vector can be discarded. The direct quotient is checked below
+\(2^{40}\), the inverse \(h_0<2^{35}\); all modular initializations fit
+signed 64 bits since \(2^{36}\cdot524287+100\cdot524287<2^{63}\).
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+\(k\)&Ratios&Direct trials&Exact tests&Inverse trials&Exact tests\\
+\midrule
+5&7&649\,685\,536&145&1\,933\,429\,569&669\\
+6&4&379\,563\,456&108&1\,125\,073\,752&451\\
+7&22&340\,872\,831&168&1\,284\,574\,564&1\,807\\
+8&13&1\,215\,879\,040&341&3\,621\,607\,404&1\,445\\
+9&31&3\,096\,615\,200&884&9\,111\,305\,163&4\,164\\
+10&37&4\,176\,361\,280&1\,472&11\,880\,532\,401&6\,608\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both routes reject all candidates. Trial counts differ because the
+coverings differ. See \code{medium}, \code{outer} and their \code{\_alt}
+counterparts in the archive.
+
+\newpg
+\subsection{The central gcd and a shorter denominator}
+For the remainder take \(k=5\) or 7, and \(X=x/2,\ Y=y/2\).
+Now \(X\ge2^{65536}\). The centered product equations are
+\[
+ aF_k(Y)=bF_k(X),\qquad F_k(T)=T\prod_{j=1}^{(k-1)/2}(T^2-j^2).
+\]
+In both cases the top form is irreducible, since \(1<b/a<2^k\)
+and \(k\) is prime. The order at zero is one. For five the coefficient
+norm is at most \(13\cdot10<2^8\), for seven at most
+\(61\cdot100<2^{13}\): coprimality gives \(ab\mid M_k/k\), so
+\(a+b\le1+ab\). Write \(h=8,13\) respectively.
+
+Use (45)--(47) with \(A=2\) and
+\[
+ d_0=\ceil{(h+1)r_0/\Delta},\quad B=2^{d_0},\quad
+ c_0=d_0+h+\lfloor\log_2(N^2)\rfloor+1 .
+\]
+Indeed \(2H+1\le2^{h+1}\) and \(C<2^{c_0}\). In each row of the
+table the last two inequalities
+\[
+ 1+hN+kc_0<b_0,\qquad (s-\gamma N)b_0>c_0+3N
+ \tag{54}
+\]
+are checked by integer arithmetic. The second even allows \(A=8\).
+Thus \(g=\gcd(X,Y)\ge X^\gamma\) when \(\log_2 X\ge b_0\), including
+the nonvanishing test in (44).
+\begin{center}\small
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+\(k\)&\(N\)&\(s\)&\(\Delta\)&\(d_0\)&\(c_0\)&\(b_0\)&\(\gamma\)\\
+\midrule
+5&100&16&15&2\,907&2\,929&65\,536&.15\\
+5&1\,000&196&15&288\,351&288\,379&2\,000\,000&.195\\
+7&70&5&21&1\,606&1\,632&65\,536&.06\\
+7&448&54&56&24\,688&24\,719&500\,000&.12\\
+7&6\,000&853&15&16\,458\,843&16\,458\,882&133\,000\,000&.1421\\
+\bottomrule
+\end{tabular}
+\end{center}
+Write \(u/v=X/Y\) in lowest terms. Applying (9) also at length five
+gives the common constraints
+\[
+ v<2X^{1-\gamma},\qquad |u/v-\theta|<4/X^2.
+ \tag{55}
+\]
+The unconditional search will use (55) in overlapping bit intervals.
+The role of the grid is to shorten the denominator, not to improve the
+archimedean error.
+
+\newpg
+\subsection{Two integer linear forms}
+Let \(E=16\,800\,000\) for five and \(151\,000\,000\) for seven,
+\(S=2^{2E}\). For each of the seven or twenty-two reduced ratios the
+programs give positive integers \(p,q,r,s,t\), with matrix
+\(M=\left(\begin{smallmatrix}q&s\\p&r\end{smallmatrix}\right)\), such that
+\[
+ \begin{gathered}
+ |\det M|=1,\quad q\ge2^{E-256},\quad \max(q,s)<2^{E+256},\\
+ S/2<t<S,\qquad \max(|qt-Sp|,|st-Sr|)<2^{E+256},\\
+ |b t_k-a S|<2^{16},\qquad
+ t_1=t,\quad t_{j+1}=\floor{t_jt/S}.
+ \end{gathered}\tag{56}
+\]
+In the independent verifier, the lower bound on \(q\) is checked in
+\code{path.py}, the rest in \code{forms.py}. As \(t/S<1\),
+\(0\le S(t/S)^k-t_k<k-1\). Thus
+\(|(t/S)^k-a/b|<2^{17}/S\). On \([1/2,1]\) the derivative of the
+power is at least \(7/64\) for either \(k\). It follows that
+\[
+ |t/S-\theta|<2^{21}/S,\qquad
+ \max(|q\theta-p|,|s\theta-r|)<2^{-E+280}.
+ \tag{57}
+\]
+The generator instead brackets the root by \((t\pm1024)/S\), using
+oppositely directed roundings along short addition chains for the powers.
+Its private half-gcd call only proposes integers; no inference from the
+implementation of that call is needed in the independent checker.
+
+We first close the final interval. Use the following values.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+\(k\)&\(\gamma\)&\(E\)&\(b_1\)&\(b_2\)\\
+\midrule
+5&.195&16\,800\,000&15\,000\,000&20\,800\,000\\
+7&.1421&151\,000\,000&133\,000\,000&176\,000\,000\\
+\bottomrule
+\end{tabular}
+\end{center}
+For \(b_1\le\log_2 X<b_2+1\) one has
+\((1+\gamma)b_1>E+265\) and \((1-\gamma)(b_2+1)<E-290\).
+Thus by (55) and (57)
+\[
+ |qu-pv|<2X^{1-\gamma}
+       \big(2^{-E+280}+4\cdot 2^{E+256}/X^2\big)<1,
+\]
+and likewise \(|su-rv|<1\). Both integers would vanish, contradicting
+unimodularity. This covers the endpoint \(n=2^{b_2}\) since
+\(X=n+(k+1)/2<2^{b_2+1}\).
+
+\newpg
+\subsection{Positive matrix chains covering intermediate bits}
+Each \(M\) is factored as \(M_1\cdots M_j\) with strictly positive
+integer entries, \(j=81\) at five and \(109\) at seven. The product
+is verified exactly. All factors and prefixes are then unimodular.
+For a prefix write the columns as \((q_i,p_i),(s_i,r_i)\).
+The closed interval between \(p_i/q_i\) and \(r_i/s_i\) contains
+\(p/q\), by positivity of the suffix, allowing equality at the last
+prefix. By (57), \(|p/q-\theta|<2^{-2E+536}\).
+
+For each prefix take bounds \(2^l\le q_i,s_i<2^h\).
+A reduced fraction of denominator less than \(2^l\) cannot be in this
+interval. Indeed a vector on or between the rays is a nonnegative real
+combination of the columns, and the inverse matrix is integral, so the
+coefficients of an integral vector are integers. Outside the interval,
+distance to the nearer endpoint is at least \(1/(v\,2^h)\) by cross
+multiplication. This is a lower bound for its distance to \(p/q\).
+
+For \(j_0=\lfloor\log_2 X\rfloor\) it therefore suffices to find a prefix
+with
+\[
+\begin{split}
+ 1+(1-\gamma)(j_0+1)&\le l,\\
+ h+7&\le(1+\gamma)j_0,\\
+ (1-\gamma)(j_0+1)+h+2&\le2E-536 .
+\end{split}\tag{58}
+\]
+The first gives \(v<2^l\); the last two give
+\(v2^h(4/X^2+2^{-2E+536})<1\), contradicting (55).
+
+\begin{center}
+\begin{tabular}{@{}rrrl@{}}
+\toprule
+\(k\)&First \(j_0\)&Last \(j_0\), inclusive&\(\gamma\)\\
+\midrule
+5&65\,536&1\,999\,999&.15\\
+5&2\,000\,000&15\,000\,000&.195\\
+7&65\,536&499\,999&.06\\
+7&500\,000&133\,000\,000&.12\\
+\bottomrule
+\end{tabular}
+\end{center}
+\code{chain.cpp} sums minimum bit lengths minus one and maximum bit
+lengths plus one over factors, and advances a counter across (58).
+\code{path.py} propagates bounds for the top row using column sums,
+solves (58) for intervals of integers and checks their union for gaps.
+All ratios pass both routes. The two final intervals overlap these at
+\(b_1\), so there is no gap in Theorem G. Large binary matrices are
+regenerated one ratio at a time; the logs identify the particular files
+checked by SHA-256, not by a sample of their bits.
+
+\newpg
+\subsection{A separate conditional calculation for seven}
+This paragraph is not used in Theorem G. It isolates the value of one
+existing large continued-fraction computation, without reporting it as a
+local run. Put \(Z=X^2-4,\ W=Y^2-4,\ \beta=(b/a)^{2/7}\). As in
+Julsgaard's length-seven approximation,\src{T. Julsgaard, length-seven
+search and its verifier, revision a81ae3e}{https://github.com/T-Julsgaard/Erdos677}
+\[
+ F_7(X)^2=G(Z)=Z^7-42Z^5-44Z^4+465Z^3+900Z^2 .
+\]
+For \(Z\ge12\), \(J(Z)=G(Z)/Z^7\) is increasing,
+\(1-46/Z^2<J(Z)<1\), and \(J(Z)>2/3\). Indeed the derivative times
+\(Z^6\) is \(84Z^3+132Z^2-1860Z-4500>0\), and the lower bound follows
+by dropping the last two terms. Since
+\(W/Z=\beta(J(Z)/J(W))^{1/7}\) and the seventh-root derivative is at
+most \(3/14\) there, we have \(0<\beta-W/Z<40/Z^2\).
+
+The polynomial \(a^2G(W)-b^2G(Z)\) is irreducible by its top form, has
+order two and norm at most \(61^2\cdot1452<2^{23}\).
+Use (45)--(47) with \(\ell=2,\ N=7453,\ s=2125,\ A=4\).
+Then \(\Delta=16,\ d_0=38\,272\,878,\ c_0=38\,272\,927\) and
+\(23N+7c_0=268\,081\,908\). The tests (54) with
+\(b_0=2^{28},\ \gamma=.2851\) pass. For \(Z\ge2^{2^{28}}\) the reduced
+fraction \(u/v=W/Z\) therefore has \(v\le Z^{.7149}\).
+
+\claim{External data hypothesis}{For all 22 ratios, take
+\(S=2^{4(134217728+1)},\ t=\lfloor S\beta\rfloor/S\).
+Assume its reduced denominator exceeds
+\(\lfloor((2^{134217728}+4)^2-4)/101^4\rfloor\), and its largest
+partial quotient is at most \(20\,820\,542\,277\). These are the
+reported tests in the cited work, not rerun here.}
+
+If \(2^{176000000}<n\le2^{187730000}\), then
+\(\log_2 v\le.7149\log_2 Z<2^{28}-16000\), below the logarithm
+of the stated denominator. Also
+\[
+ v^2|t-u/v|<40 Z^{-.5702}+v^2/S<2^{-35}.
+\]
+Here \(.5702\log_2 Z>128\) and \(v^2/S<2^{-16000}\).
+This contradicts the elementary continued-fraction lower bound
+\(v^2|t-u/v|\ge1/(A_0+2)\), \(A_0\) the largest partial quotient:
+take consecutive convergents with denominators \(q\le v<q'\).
+Their signed errors alternate or the last is zero. Expressing
+\((v,u)\) in these columns shows \(|vt-u|\ge|qt-p|\): either the
+second coefficient vanishes or opposite signs prevent cancellation.
+The determinant and \(q'\le(A_0+1)q\) give
+\(|qt-p|\ge1/(q'+q)\). This proves only the conditional extension.
+\newpg
+\section{Length five: what was checked}\label{sec:five}
+This section is an audit of two inputs to a different method, not a
+claim of independent closure. The reference is Julsgaard's version 3,
+specifically the nonic field in the \(4/3\) descent and the five
+lattices for real logarithms.\juls{} EPAD's update of 6 December already
+describes an independent principal-ideal test, and specifies what was
+then outstanding.\src{EPAD review of Julsgaard, including its December update}{https://erdosproblemaday.com/submission/63rdn6}
+The first calculation here supplies a portable witness file. The second
+uses a different choice of complex paths and a differential-residual
+bound in place of the original power-series tail argument.
+
+\subsection{A class-number-one certificate}
+Use the number field \(K=\Q(t)\) where \(f(t)=0\), with
+\[
+ \begin{split}
+ f(T)={}&T^9-3T^8-6T^6-14T^5+168T^4\\
+       &+312T^3+774T^2+1285T+603 .
+ \end{split}
+\]
+The factor degrees modulo 11 and 13 are respectively \((3,6)\) and
+\((1,4,4)\). Their sets of possible proper nonzero factor degrees are
+disjoint. As \(f\) is monic it is irreducible. Exact real-root counting
+gives signature \((3,3)\). Set \(d=40912=16\cdot2557\) and
+\[
+\begin{split}
+ d\,v={}&-1295t^8+4971t^7-3373t^6+11035t^5-8253t^4\\
+        &-196223t^3-214723t^2-723711t-498164 .
+\end{split}
+\]
+Substitution modulo \(f\) gives \(g(v)=0\), where
+\[
+ g(T)=T^9-5T^8-37T^7+129T^6-74T^5-4798T^4
+       -6852T^3+10150T^2-2266T-298 .
+\]
+The change of power basis is invertible and both elements are integral.
+The field discriminant divides both polynomial discriminants, so its
+absolute value is at most their gcd \(7\,684\,944\,336\,000\,000\).
+Equality is not needed.
+
+The usual ideal-class bound is
+\[
+ \left(\frac4\pi\right)^3\frac{9!}{9^9}\sqrt{|\operatorname{disc}K|}
+ <170000 ,
+ \tag{59}
+\]
+even with \(3.14\) in place of \(\pi\). The checker squares the rational
+comparison. We recall the proof to identify the precise normalization
+and do not assume a class-group computation or GRH.
+
+\newpg
+\subsection{Why the list of ideals is sufficient}
+For an integral ideal \(I\), the three real and three complex embeddings
+give a lattice in \(\R^9\) of covolume \(2^{-3}\sqrt{|\operatorname{disc} K|}N(I)\):
+in the determinant of the embedding matrix each conjugate pair replaces
+real and imaginary columns at absolute cost two. The index is \(N(I)\).
+The symmetric convex region
+\(\sum|x_i|+2\sum|z_i|\le T\) has volume
+\(2^3(\pi/2)^3 T^9/9!\) by polar coordinates and simplex integration.
+At volume greater than \(2^9\) times the covolume, its half has two
+distinct points equal modulo the lattice: sum the indicators of its
+translates over a fundamental domain. Their difference is a nonzero
+\(\alpha\in I\) in the original region. By AM--GM,
+\(|N(\alpha)|\le(T/9)^9\). Taking \(T\) just above the threshold gives
+an integral ideal \((\alpha)I^{-1}\) in the inverse class with norm
+less than 170000 by (59). Unique factorization of nonzero ideals now
+reduces the claim to prime ideals of norm at most 170000.
+
+Use the order generated by \(v\) at \(p=2,2557\), and the one generated
+by \(t\) at all other primes. Write \(H\) for its monic polynomial,
+\(\tau\) for its generator. Factor \(H\bmod p=\prod h_i^{e_i}\)
+with distinct monic irreducibles. For a repeated factor check
+\[
+ (H-\prod \widetilde h_i^{e_i})/p\not\equiv0\pmod{(p,h_i)}
+\]
+using monic coefficient lifts. Only \(2,3,5,181\) require this test,
+by the discriminants in \code{nonic.py}. Each residue factor gives a
+maximal ideal of the order, and at least one prime above it in the full
+ring of integers by integrality. At any such prime \(\mathfrak p\)
+the residue degree is at least \(\deg h_i\). For \(e_i>1\), evaluating
+the displayed identity at \(\tau\) gives
+\(\operatorname{ord}_{\mathfrak p}(p)=e_i\operatorname{ord}_{\mathfrak p}
+(\widetilde h_i(\tau))\ge e_i\) because the quotient and other factors
+are units there. For \(e_i=1\) the inequality is automatic. Since the sum
+of the products of ramification and residue degrees is nine, all these
+bounds are exact and there is precisely one prime per factor.
+
+\claim{Witness check}{Each line \(p,f_0,[c_0,\ldots,c_8]\) in
+\code{logs/nonic.witness} represents \(\alpha=\sum c_j t^j/d\).
+At primes dividing \(d\) the exact conversion to the \(v\)-basis has
+denominator prime to \(d\); elsewhere the original representation is
+integral locally. Equivalently, two coprime integer multiples of
+\(\alpha\) are integral, so \(\alpha\) is integral. The test
+\(\big|\operatorname{Res}(f,\sum c_j T^j)\big|=d^9 p^{f_0}\)
+therefore gives the exact norm of its principal ideal.}
+
+\newpg
+\subsection{Coverage and independent routes}
+At \(p\) use the numerator in the selected local basis.
+To list the degree-\(f_0\) factors of \(H\bmod p\), form
+\(\gcd(H,T^{p^{f_0}}-T)\) and remove the factors already listed at
+smaller degrees. Indeed an irreducible factor of degree \(d'\) occurs
+exactly when \(d'\mid f_0\), and the polynomial of the finite field
+is separable. For each witness, gcd with its numerator must remove
+precisely degree \(f_0\) from the remaining list, hence exactly one
+factor. The corresponding prime contains the element and has the same
+norm as its principal ideal. They are equal.
+
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Residue degree&1&2&3&4&Total\\
+\midrule
+Generators&15\,349&64&8&4&15\,425\\
+\bottomrule
+\end{tabular}
+\end{center}
+The checker processes 15\,497 rational primes and all \(f_0\) with
+\(p^{f_0}\le170000\). There are no leftover factors, unsupported rows
+or higher-degree ideals within the bound. The cutoff here is deliberately
+rounded up, rather than using the exact Minkowski bound, so the total
+need not agree with the count in the EPAD review.
+
+\code{nonic.gp} found the witnesses using PARI's number-field and
+principal-ideal routines; it also checked the individual ideals by
+Hermite normal forms. \code{nonic.py} instead uses polynomial arithmetic,
+integer resultants, a rational change of basis and Frobenius gcds. It
+does not call a class-group routine. Correctness of a conjectural
+class-group candidate is thus not an input. This proves class number
+one for the displayed field, not the subsequent descent on its
+quadratic extension.
+
+\subsection{Real periods and generator logarithms}
+For \(b/a=2,3/2,4,6,12\) set \(t=Y/X,\ U=X^2\) in the quintic
+equation of \S6. Dividing by \(X\) gives
+\[
+ (at^5-b)U^2-5(at^3-b)U+4(at-b)=0.
+\]
+Completing the square gives the sextic model
+\[
+ z^2=f(t)=9a^2t^6+16abt^5-50abt^3+16abt+9b^2 .
+\]
+Take \(z=2(at^5-b)U-5(at^3-b)\); the limit on the unbounded branch is
+\(z=5(a\lambda^3-b)<0\). Write
+\(\omega=(1,t)^Tdt/z\). The two points at infinity have
+\(z/t^3\to\pm3a\); use the positive one as base point. We audit the
+normalized real integrals, not an asserted bound on their linear forms.
+
+\newpg
+\subsection{Paths for the real projection}
+Order the six distinct roots in three groups from left to right.
+The first group is either a conjugate pair (ratios 2 and \(3/2\))
+or two negative real roots \(l<r\). Each nonreal pair is ordered
+lower, upper, written \(c-id,c+id\), \(d>0\). The code checks isolation,
+conjugation and strict order of the group's real projections. Define
+\(V(c,d)=\Re\int_c^{c+id}\omega\) on the sheet positive at \(c\).
+For a real primitive \(I\) on the right positive sheet let
+\(A_j=I(c_j)+V(c_j,d_j)\) for a nonreal pair; take \(A_1=I(r)\)
+when there are real roots. Then the two columns used are
+\[
+ p=2(A_2-A_1),\qquad q=2(A_3-A_2).
+ \tag{60}
+\]
+To see this, join the roots in the stated order. Within each nonreal
+pair use its vertical segment, within a real pair the real segment,
+and between pairs go via the real axis. The latter paths may be
+displaced into the open vertical strips between successive groups, so
+that only incident arcs meet, and then taken to their limits. The lifts
+going out on one sheet and back on the other give twice the integrals.
+Of the first four arcs, the first and third have imaginary periods by
+conjugation or negativity on the real interval. The second and fourth
+give (60) up to orientation by conjugation. These four cycles give a
+homology basis: consecutive lifts intersect once with sign in a local
+square-root coordinate, the others are disjoint, so the antisymmetric
+intersection matrix has determinant one. The two-sheeted sphere with
+six branch points has Euler characteristic \(4-6=-2\), hence first
+homology rank four. Unimodularity forces index one.
+
+For no real roots choose \(I(-\infty)=0\), \(R=I(+\infty)\). For a
+positive-ordinate slope \(s\), the integral from the base point is
+\(I(s)-R\). For the other infinity and the negative-ordinate cusp the
+values are \(-R,-I(\lambda)\): at negative infinity the sign of \(t^3\)
+is reversed. For two real roots use \(I\) on the right component,
+\(J(t)=\int_{-\infty}^t\omega\) on the left positive sheet. Positive
+slopes in the sense of positive ordinate give \(I(s)-R\) on the right,
+\(J(s)-2J(l)\) on the left. For the other infinity and cusp use
+\(2I(r)-2R,\ 2I(r)-R-I(\lambda)\). These are obtained by going to the
+branch point and returning on the opposite sheet. All coordinates are
+checked to have modulus below 512, and the inverse of \(P=(p\ q)\)
+has maximum row sum below 16.
+
+\newpg
+\subsection{Independent integration by differential residuals}
+The integer algorithm in \code{periods.py} uses three types of segment.
+For ordinary real pieces put \(t=c+hu\), \(-1\le u\le1\), and normalize
+the shifted sextic to constant coefficient one. For a real endpoint
+which is a branch point use \(0\le u\le1\) and remove a factor \(1-u\).
+Tails are handled by \(u=1/t\), reversing the polynomial and using
+\(|u|^3\) for the square-root scale. For a vertical arc factor
+\(f(t)=((t-c)^2+d^2)H(t)\), put \(t=c+idu\), and use
+\[
+ Q(w)=H(c+dw)/H(c),\qquad
+ V(c,d)=\Re\frac{i}{\sqrt{H(c)}}\int_0^1
+ \frac{(1,c+idu)^T}{\sqrt{1-u^2}\sqrt{Q(iu)}}\,du .
+\]
+In all cases \(Q(0)=1\), \(\deg Q\le6\) and \(|Q|\ge1/256\)
+along the segment. The last bound uses the sum of absolute nonconstant
+coefficients in the real cases and complex interval evaluation on
+128 subintervals in the vertical case.
+
+For a target of \(b_0\) bits set \(S=2^{b_0+200}\).
+Write \(Q_0=\sum z_j w^j/z_0\) with integer \(z_j,\ z_0>0\), either
+exactly or within \(1024/S\) per coefficient. The code checks
+\(\sum|z_j|<2^{18}z_0\). Set \(a_0=S\), recursively floor
+\[
+ a_n=\floor{\frac{-\sum_{j=1}^{\min(n,\deg Q)}(2n-j)z_j a_{n-j}}
+                       {2nz_0}} .
+\]
+Stop at \(N<2^{18}\) with the last \(\deg Q\) coefficients of modulus
+below 32 and \(\sum |a_j|<2^{64}S\), or fail. For
+\(A=\sum_{j=0}^N a_j w^j/S\), the first \(N\) coefficients of
+\(2Q_0 A'+Q_0'A\) cost at most \(N(N+1)/S\) in norm by rounding.
+The at most six leftover coefficients cost in total less than
+\(6\cdot2^{20}\cdot32\cdot2^{18}/S\). Replacing \(Q_0\) by \(Q\)
+adds at most \((2N+6)7\cdot1024\cdot2^{64}/S\).
+Thus \(\|2QA'+Q'A\|_1<2^{99}/S\). Integrating
+\((A\sqrt Q)'=(2QA'+Q'A)/(2\sqrt Q)\) from zero, with the square root
+continued from one, gives \(|A-1/\sqrt Q|<2^{106}/S\).
+This controls the entire approximation, without extrapolation from
+the last few terms.
+
+\newpg
+\subsection{Moments, rounding and lattice separation}
+On \([-1,1]\), integrate each even power \(u^j\) by \(2/(j+1)\) and each
+odd power by zero. For the real branch weight \((1-u)^{-1/2}\) the
+moments on \([0,1]\) start at 2, with successive ratio
+\((2j+2)/(2j+3)\). For the vertical weight \((1-u^2)^{-1/2}\) the real
+part uses only odd moments, starting at \(j=1\) with 1 and ratio
+\((j+1)/(j+2)\) to the next odd index. These follow by integration
+by parts. The code sums backwards with integer divisions; even
+\(4(N+2)/S\) covers their rounding since the ratios do not exceed one.
+The error added to each normalized moment is \(2^{128}/S\), more than
+twice the uniform function error plus rounding. Endpoint and scale
+operations use balls with \(b_0+400\) bits of working precision.
+
+\begin{center}\small
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+\(b/a\)&Finite generator slopes, positive ordinate&\(b_0\)&Dim.&\(l_0\)\\
+\midrule
+2&\(-4,-16/5,-1\)&10\,000&7&2\,856\\
+\(3/2\)&\(-21,-31/10,-23/10,-5/4\)&15\,424&8&3\,855\\
+4&\(1,-38/5,-34/5,-1\)&15\,104&8&3\,775\\
+6&\(-56/5,-11,-52/5,-16/9,-10/7\)&21\,664&9&4\,814\\
+12&\(-22,-106/5,-20/11,-34/21,-1\)&22\,464&9&4\,991\\
+\bottomrule
+\end{tabular}
+\end{center}
+Append the other infinity and the cusp. For the corresponding integral
+vectors \(g_i\) form rows \((e_i,\lfloor2^{b_0}P^{-1}g_i\rfloor)\)
+and append \((0,2^{b_0}e_j)\) for \(j=1,2\).
+Each floor is certified by a ball entirely in its unit interval.
+For each integer matrix FLINT gives a candidate change of rows. The
+verifier checks the determinant \(\pm1\), the matrix multiplication, and
+that consecutive leading Gram determinants have ratios at least
+\(2^{2l_0}\), starting with determinant 1. These ratios are the squared
+Gram--Schmidt lengths. Projecting at the last nonzero integer coefficient
+proves that every nonzero lattice vector has length at least \(2^{l_0}\).
+
+PARI independently reduced the five matrices and checked the same
+lower exponents. All \(2(5+6+6+7+7)=62\) scaled entries matched the
+floors from a separate run of Julsgaard's integration at the full
+precisions in the table. The five pairs of matrix files are byte-identical.
+The two routes share FLINT ball arithmetic. The generator list and
+its role come from the preprint. These checks do not prove the height
+inequalities, their hypotheses or the subsequent descent, and do not
+establish an unrestricted length-five result.
+\newpg
+\section{Counting points is not bounding their height}\label{sec:count}
+The following separate application gives an explicit upper bound on the
+number of pairs for a fixed length. It plays no role in any search cutoff.
+For \(k\ge5\) set \(D_k^*=M_k/k\) and
+\[
+ \begin{split}
+ A_k&=\tfrac12\left(\prod_{p^e\parallel D_k^*}(2e+1)-1\right),\\
+ T_k&=10^9\,2^8\,4^{14}\,125\,\log(60k)\log(5\log(12k)).
+ \end{split}
+\]
+
+\claim{Theorem H (count only)}{The number of disjoint collisions of
+length \(k\ge5\) is at most
+\[
+ A_k\bigl[2k+(4k^2+1)(20+5\lceil\log_2 k\rceil)+2kT_k\bigr].
+ \tag{61}
+\]
+The bound does not locate the last pair, or assert that any pair exists.}
+
+\subsection{Small points and a quadratic lift}
+Fix one of the \(A_k\) ratios from (4). For \(x\le2k\), strict increase
+of \(P_k\) gives at most \(2k\) pairs. At \(x\ge2k\) use (9) to obtain
+\[
+ 0<f<k^2/2,\qquad |C-f|\le k^2 f/x^2.
+ \tag{62}
+\]
+In fact \(e_0<1/4,\ \lambda\le4\) give the first inequality, and the
+two directions in the second use \(2H/k<k^2\) and \(f-C\le e_0 f\).
+For \(u\le x<2u,\ u\ge2k\), the slope \(y/x\) lies in
+\((\lambda-k^2/u^2,\lambda)\). Distinct slopes differ by at least
+\(1/(4u^2)\) by cross multiplication. A fixed slope \(v>1\) occurs at
+most once: \(v^k\Gamma(vx)/\Gamma(x)\) decreases strictly with \(x\)
+since each factor of the quotient equals
+\(1+(1-v^{-2})j^2/(x^2-j^2)\). The value required is \(R\).
+At most \(20+5\lceil\log_2 k\rceil\) such dyads cover the range
+\(2k\le x<2^{20}k^5\), proving the first two terms per ratio.
+
+For larger points write \(\mathbf z=(x^2,xy,y^2,1)\),
+\(\mathcal H=y^2\) and \(\mu_0=(k^2-1)/3\).
+Use four linear forms on \(\mathbf z\), specified by their evaluations:
+\[
+ (y-\lambda x)^2,\quad
+ y^2-\lambda^2x^2+\mu_0(\lambda^2-1),\quad 1,\quad x^2 .
+ \tag{63}
+\]
+The determinant has absolute value \(2\lambda\). The constant in the
+second form cancels the leading error from the slope, which is why the
+quadratic lift is used.
+
+\newpg
+\subsection{The exact quantitative input}
+The first two values in (63) are \(4f^2/x^2\) and
+\(4\lambda(C-f)+4f^2/x^2\). By (62) each has modulus at most
+\(9k^4/x^2\le320k^4/\mathcal H\), since \(y<4x\).
+The vector is primitive integral, hence its absolute projective height
+is \(\mathcal H\). We have \(320k^4<\mathcal H^{2/5}\) because
+\(\mathcal H\ge2^{40}k^{10}\). Dividing all four absolute values by
+\(\mathcal H\), we obtain upper bounds
+\(\mathcal H^{-8/5},\mathcal H^{-8/5},\mathcal H^{-1},1\).
+
+Apply Evertse and Ferretti, Theorem 3.1, with the following precise
+substitution.\src{J.-H. Evertse and R. G. Ferretti, A further improvement of
+the Quantitative Subspace Theorem, Annals of Mathematics 177 (2013),
+pp. 523--524, conditions (3.1)--(3.7), bounds (3.9)--(3.10)}{https://annals.math.princeton.edu/wp-content/uploads/annals-v177-n2-p04-p.pdf}
+Use \(K=\Q,\ S=\{\infty\}\), dimension four, \(R_{\rm EF}=4\)
+forms and field-degree bound \(D_{\rm EF}=k\). The vector is rational,
+so all its Galois conjugates coincide. The determinant multiplier
+\((2\lambda)^{1/4}\) exceeds one. The exponents are nonpositive with
+sum \(-4-1/5\), giving \(\varepsilon=1/5\).
+
+For the inhomogeneous coefficient height take \(H^*=100k^2\).
+Indeed the multiplicative height of \(\lambda\) is
+\(\max(a,b)^{1/k}\le4\), by taking \(k\)-th powers at every place.
+At each finite place the maximum of one and the coefficients of
+either nonconstant form is at most
+\(\max(1,|1/3|_v)\max(1,|\lambda|_v)^2\);
+at infinity it is at most \(2k^2\max(1,|\lambda|_v)^2\).
+The product is at most \(6k^2\cdot16\). Thus (3.9) holds, since
+\(\mathcal H\ge\max(H^*,4^{20})\). Their (3.10) places the points in
+at most \(T_k\) proper rational subspaces, each contained in a rational
+hyperplane.
+
+Such a hyperplane gives a nonzero polynomial in \(x,y\) of degree at
+most two. It has no common component with
+\(a\prod_j(y+2j-k-1)-b\prod_j(x+2j-k-1)\), where \(1\le j\le k\).
+Otherwise their gcd over \(\Q\) is nonconstant, by invariance of the
+normalized gcd under conjugation. Its top part would give a rational
+factor of \(aY^k-bX^k\) of degree \(s=1\) or 2. As in \S5.2 this
+requires \(k\mid s\,v_p(R)\) for every prime \(p\). But some valuation is
+nonzero, and each has modulus at most \(\log_2 k<k/2\) by (4)
+(check 5 and differentiate). B\'ezout's degree bound now gives at most
+\(2k\) points per hyperplane, proving (61). For this degree bound alone,
+one can choose a rational projection \(Z=x+cy\) separating any proposed
+\(2k+1\) points and preserving both leading degrees in \(W=y\) (avoid
+finitely many \(c\)). The nonzero determinant of \S5.3 then has degree
+at most \(ke\) in \(Z\), with \(e\le2\) the hyperplane polynomial's
+degree. Indeed each column is a polynomial of degree \(k\) or \(e\)
+shifted in \(W\); in each determinant term the selected \(W\)-degrees
+before shifting sum to \(\binom{k+e}2-\binom k2-\binom e2=ke\), leaving
+at most \(2ke-ke\) degrees in \(Z\). A nonzero constant cuts out no
+points. The subspace bound gives no list of controlled height.
+
+\newpg
+\section{Assembly and open ranges}\label{sec:assembly}
+\subsection{How the bounds fit together}
+All inequalities in this table use the starts before the blocks, not the
+first entries. Put \(\beta_- =1926839/565178\) and
+\(\beta_+=4+4\sqrt6/3\), the comparison exponents in the problem brief.
+In particular \(3.4<\beta_-<3.41\) and \(\beta_+<7.266\).
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}P{.185\linewidth}P{.33\linewidth}Y@{}}
+\toprule
+\textsf{Lengths}&\textsf{Proved range in this note}&\textsf{Seam or limitation}\\
+\midrule
+\(1,2\)&All starts, \S1&Monotonicity and the defect ratio.\\
+\(5\) through \(46\)&\(x<2^{43}\), Theorem C&Includes \(m\le k^{\beta_+}\).
+For 5 through 10 see also Theorem G.\\
+\(47\) through \(513\)&\(m\le5k^4\), Theorem D&
+\(k^{17/4}<5k^4\). No extension to \(k^{\beta_+}\) follows here.\\
+\(514\) through \(3\,000\,000\)&\(m<C(k)\), Theorem E&
+Uses the record-gap table. Equality at the cap is not asserted.\\
+\(L\ge22\,000\)&\(m\le k^6\), Theorem A&
+Includes the lower comparison exponent.\\
+\(L\ge44\,000\)&\(m\le k^{6.68}\), Theorem A&
+The next exponent 7.29 requires \(L\ge80\,000\).\\
+\(L\ge80\,000\)&\(m\le k^{7.29}\), Theorem A&
+Covers the full comparison band through \(\beta_+\); larger \(r\) in
+\S2 have their own thresholds.\\
+\(L\ge10^9 B^2\log(2B)\)&\(B\ge8,\ m\le k^B\), Theorem B&
+No finite \(L\) satisfies the hypothesis for every \(B\).\\
+\(k\ge5\)&\(n\ge k^{2k^4}\), Theorem F&
+Necessary grid conditions only. This row excludes no full interval of starts.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+For example, \(\beta_-\) is covered on the finite side through
+\(k=2\,533\,310\) and at \(L\ge22\,000\). For the entire upper comparison
+band the contiguous finite endpoint is only 46. The intermediate lengths
+are not thereby excluded. Within \(25\le k\le43\,800\) the common
+exclusion reaches \(m\le k^{17/4}\); (39) and the extra rows in \S4
+often do better. These are statements about this package alone, not a
+claim that the literature has no other partial exclusions.
+
+At \(k=7\), (4) gives exactly 22 possible ratios to check. Each one has a
+complete chain through \(n=2^{176000000}\), but none of the arguments here
+proves there is no first collision above this endpoint. For this length the
+conditions (42) already hold throughout that remaining range.
+
+\newpg
+\subsection{Small lengths and the formal boundary}
+Lengths three and four are external inputs for the status discussion only.
+Danesh and Bianchetti state the complete exclusions as Theorems 20 and
+21.\src{P. Danesh and R. Bianchetti, Prime-Power Transport and a Three-Site
+Reduction, IJMTT 72(9) (2026), \S6, Theorems 20--21}{https://ijmttjournal.org/public/assets/volume-72/issue-9/IJMTT-V72I9P101.pdf}
+Julsgaard claims the unrestricted cases five and six.\juls{}
+The EPAD review marks length six verified and distinguishes length five
+from it.\src{Erd\H os Problem a Day, review of 2 December and update of
+6 December 2026}{https://erdosproblemaday.com/submission/63rdn6}
+The local finite computations for 5 and 6 do not require either external
+conclusion. Section 7 complements, but does not replace, an independent
+audit of the global length-five argument. In particular, replaying the
+height scripts does not establish the Flynn identities or certify the
+whole passage from rational points to the lattice bounds.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}P{.27\linewidth}Y@{}}
+\toprule
+\textsf{Verification layer}&\textsf{What was checked}\\
+\midrule
+Lean 4.14.0&
+The 28 named declarations in \code{Grid.lean} have printed dependencies
+contained in \code{[propext, Classical.choice, Quot.sound]}. The module
+was also replayed by Lean4Lean. It has no Mathlib dependency.\\
+Combined statement&
+\code{EP677.necessary} derives baseline and shift divisibility and the
+unique corresponding hits of powers above \(k\). It assumes a collision
+and gives consequences, not a contradiction.\\
+Local implications&
+Other lemmas include \code{leastStep}, \code{gcdExtraction},
+\code{twoApprox} and \code{prefixDenominator}. They do not certify
+the programs, the analytic estimates or the auxiliary-polynomial existence
+argument as Lean theorems.\\
+Exact computations&
+The two strip enumerations, two gap sieves, direct and inverse boxes,
+integer-form and chain checks, and the nonic witnesses have separate
+routes. The length-five period integration uses ball arithmetic with
+integer residual bounds.\\
+Numerical audit&
+Interval and separate high-precision tests check the specified endpoint
+inequalities. Examples of finite ranks and moment counts are stress
+tests, not verification by induction.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\claim{Conclusion}{The main question remains open. There is no contradiction
+for an arbitrarily high irreducible point with the full grid, and the
+analytic and finite ranges do not cover all lengths even below that regime.
+The count in (61) cannot be used to stop a search. The companion summary
+and verification archive identify which inputs can be replayed and which
+are external. No unconditional solution or completed Lean assembly is
+claimed.}
+\end{document}
