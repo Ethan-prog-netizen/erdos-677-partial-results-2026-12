@@ -47,6 +47,7 @@ quick() {
     section "Endpoint inequalities, reduction samples, recorded-run checks"
     "${py[@]}" verify/audit.py
     "${py[@]}" verify/audit.py logs/strip.log logs/rows.log
+    "${py[@]}" verify/verify_eq54_gcd_grid.py
     gp_run verify/cross.gp | tee "$tmp/cross"
     grep -qx 'PASS' "$tmp/cross"
     "${py[@]}" verify/logs.py

@@ -1,0 +1,62 @@
+# Standalone Proof Note: Section 6 → Section 8.3 Central-GCD Grid Bound for Theorem G
+
+This note gives a self-contained proof of the §6 `gcd`-grid bound (`g = gcd(X, Y) >= X^gamma` for `log_2 X >= b_0`) used in §8.3 (and §8.4) of `Erdos_677_Partial_Results.pdf` for Theorem G (`k in {5, 7}`). All integer inequalities in eq. (54) are checked independently by `verify/verify_eq54_gcd_grid.py` (stdlib-only, zero floating point).
+
+---
+
+## 1. Setup and Irreducibility of the Centered Equation
+
+For `k in {5, 7}` and a disjoint collision `L_k(m) = L_k(n)` (`m >= n + k`), set `X = x/2 = n + (k+1)/2` and `Y = y/2 = m + (k+1)/2`, so `1 <= X < Y <= 2X` (since `A = 2` for `X >= 2^{65536}`). The centered product equation is:
+$$F(X, Y) := a F_k(Y) - b F_k(X) = 0, \qquad F_k(T) = T \prod_{j=1}^{(k-1)/2} (T^2 - j^2),$$
+where `a, b | M_k / k` are coprime (`1 < b/a < 2^k`).
+
+- **Irreducibility:** The top homogeneous part `a Y^k - b X^k` is irreducible over `Q` because `k` is prime (`5` or `7`) and `b/a` is not a `k`-th power in `Q` (if `b/a = (p/q)^k`, then `q^k | a` and `p^k | b`, impossible since `M_5/5 = 12` and `M_7/7 = 60` are `5`-th/`7`-th power-free). Any factorization of `F(X, Y)` over `Q[X, Y]` would factor its top homogeneous form, so `F` is irreducible over `Q`.
+- **Order at `(0, 0)`:** Since `F_k(T)` has a simple zero at `T = 0`, `F(Z, W)` has order `ell = 1` at `(0, 0)`.
+- **Norm `H = ||F||_1`:**
+  - `k = 5`: `||F_5||_1 = 1 + 5 + 4 = 10`, `a + b <= 1 + 12 = 13`, so `H <= 130 < 2^8` (`h = 8`).
+  - `k = 7`: `||F_7||_1 = 1 + 14 + 49 + 36 = 100`, `a + b <= 1 + 60 = 61`, so `H <= 6100 < 2^{13}` (`h = 13`).
+
+---
+
+## 2. Two Elementary Lemmas
+
+### Lemma 1 (Box Count / Siegel's Lemma)
+Suppose `m_0` integer unknowns obey `r_0` homogeneous integer linear equations whose row `L_1`-norms are at most `H`, with `Delta = m_0 - r_0 > 0`. If `B >= 1` is an integer satisfying
+$$B^{\Delta} \ge (2H + 1)^{r_0},$$
+then there exists a nonzero integral solution with every coordinate in `[-B, B]`.
+
+*Proof.* On `[0, B]^{m_0} \cap Z^{m_0}` (`(B + 1)^{m_0}` inputs), each linear form takes integer values in `[-HB, HB]` (`2HB + 1` possibilities). Since `B^\Delta >= (2H + 1)^{r_0}`, we have
+$$(2HB + 1)^{r_0} \le (2H + 1)^{r_0} (B + 1)^{r_0} / 1 \dots \text{Wait: } 2HB + 1 \le (2H + 1)(B + 1) \text{?}$$
+More directly: `(2HB + 1)^{r_0} <= (2H + 1)^{r_0} B^{r_0} <= B^{\Delta + r_0} = B^{m_0} < (B + 1)^{m_0}`. By the pigeonhole principle, two distinct inputs give the same output; their difference is nonzero with coordinates in `[-B, B]`. $\square$
+
+### Lemma 2 (Elimination Bound, eq. (44))
+Let `F in Z[Z, W]` be irreducible over `Q` of total degree and `W`-degree `k`, with constant nonzero `W`-leading coefficient and `||F||_1 <= H`. Let `P in Z[Z, W]` have `W`-degree `e <= N`, `||P||_1 <= C`, and `F \nmid P`. Then `P(Z, W) != 0` at every zero `(Z, W)` of `F` with
+$$|Z| > 1 + H^N C^k.$$
+
+*Proof.* Over `Q(Z)`, `F` and `P` are coprime in `Q(Z)[W]` (if they shared a nonconstant factor in `Q(Z)[W]`, clearing `Q[Z]`-denominators and taking primitive parts would factor `F` in `Q[Z, W]`, impossible since `F` is irreducible and `W`-monic up to a constant). Thus the Sylvester-type linear map `(U, V) -> U F + V P` (`deg_W U < e`, `deg_W V < k`) is an injective square `Q(Z)`-linear map of dimension `k + e`. Its determinant `R(Z) in Z[Z]` is a nonzero polynomial (whose `Z`-norm is at most `H^e C^k <= H^N C^k`, since `||cdot||_1` is submultiplicative and each column of the matrix has norm at most `H` or `C`). At any common zero `(Z, W)`, `R(Z) = 0`. For `|Z| > 1 + ||R||_1`, the leading term of `R(Z)` strictly dominates the tail, so `R(Z) != 0`. $\square$
+
+---
+
+## 3. Truncated Product and Central-GCD Lower Bound
+
+Fix integers `s >= 1` and `N >= k + s`. Seek a nonzero polynomial `T(Z, W)` supported on
+$$0 \le i, j < N, \qquad N - \ell \le i + j \le 2N - s - k$$
+such that all coefficients of `F T` inside the square `0 <= i, j < N` vanish. Because `F` has order `ell` at `(0, 0)`, every monomial in `F T` already has total degree `>= N`, so only rows of total degree `N` through `2N - s` inside the square need to be imposed. The number of unknowns `m_0`, rows `r_0`, and excess `Delta = m_0 - r_0` are (eq. (45)):
+$$m_0 = N^2 - \binom{N - \ell + 1}{2} - \binom{k + s - 1}{2}, \qquad r_0 = \binom{N}{2} - \binom{s - 1}{2}, \qquad \Delta = \ell N - \binom{\ell}{2} - k s - \frac{k(k-3)}{2}.$$
+With `H <= 2^h`, we have `2H + 1 <= 2^{h+1}`, so `B = 2^{d_0}` with `d_0 = ceil((h + 1) r_0 / Delta)` satisfies `B^\Delta >= (2H + 1)^{r_0}`. By Lemma 1, a nonzero `T` exists with `||T||_\infty <= B`.
+
+Since `deg(F T) <= 2N - s < 2N`, no monomial of `F T` has both `i >= N` and `j >= N`. Hence (eq. (46)):
+$$F T = W^N P - Z^N Q, \qquad \deg P, \deg Q \le N - s, \qquad ||P||_1, ||Q||_1 \le C := N^2 B H.$$
+If `F | P`, then `F | Q` (as `F \nmid Z`), so `F | (W^N P - Z^N Q)` implies `T in (W^N, Z^N)`, contradicting `T != 0` supported in `0 <= i, j < N`. Thus `F \nmid P`.
+
+Now let `(Z, W) = (X, Y)` be a positive integer zero of `F` with `W <= A Z` (`A >= 1`), `log_2 Z >= b_0`, and `g = gcd(Z, W)`.
+1. **Nonvanishing:** Set `c_0 = d_0 + h + floor(log_2(N^2)) + 1`, so `C = N^2 B H < 2^{c_0}`. The first inequality of eq. (54),
+   $$1 + h N + k c_0 < b_0,$$
+   implies `1 + H^N C^k < 2^{1 + h N + k c_0} <= 2^{b_0} <= Z`, so `P(Z, W) != 0` by Lemma 2.
+2. **GCD Extraction & Lower Bound:** Reducing `W^N P(Z, W) = Z^N Q(Z, W)` modulo `(Z/g)^N` and using `gcd(Z/g, W/g) = 1` forces `(Z/g)^N | P(Z, W)`. Since `P(Z, W) != 0` and `deg P <= N - s`,
+   $$(Z/g)^N \le |P(Z, W)| \le C (A Z)^{N - s} \implies g^N \ge \frac{Z^s}{C A^{N - s}} \ge \frac{Z^s}{C A^N}.$$
+   With `A <= 8` (`2^3`, which covers both `A = 2` in §8.3 and `A = 4` in §8.4), `C A^N < 2^{c_0 + 3N}`. Thus the second inequality of eq. (54),
+   $$(s - \gamma N) b_0 > c_0 + 3 N,$$
+   gives `s log_2 Z - (c_0 + 3N) > gamma N log_2 Z` for all `log_2 Z >= b_0`, i.e. `g^N >= Z^{\gamma N}` and hence
+   $$g = \gcd(X, Y) \ge X^\gamma.$$
+Writing `u/v = X/Y` in lowest terms, `v = Y/g <= 2 X / X^\gamma = 2 X^{1 - \gamma}`, which is eq. (55). $\square$
