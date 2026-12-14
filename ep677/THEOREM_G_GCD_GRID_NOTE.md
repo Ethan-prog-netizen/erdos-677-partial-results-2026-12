@@ -25,9 +25,9 @@ Suppose `m_0` integer unknowns obey `r_0` homogeneous integer linear equations w
 $$B^{\Delta} \ge (2H + 1)^{r_0},$$
 then there exists a nonzero integral solution with every coordinate in `[-B, B]`.
 
-*Proof.* On `[0, B]^{m_0} \cap Z^{m_0}` (`(B + 1)^{m_0}` inputs), each linear form takes integer values in `[-HB, HB]` (`2HB + 1` possibilities). Since `B^\Delta >= (2H + 1)^{r_0}`, we have
-$$(2HB + 1)^{r_0} \le (2H + 1)^{r_0} (B + 1)^{r_0} / 1 \dots \text{Wait: } 2HB + 1 \le (2H + 1)(B + 1) \text{?}$$
-More directly: `(2HB + 1)^{r_0} <= (2H + 1)^{r_0} B^{r_0} <= B^{\Delta + r_0} = B^{m_0} < (B + 1)^{m_0}`. By the pigeonhole principle, two distinct inputs give the same output; their difference is nonzero with coordinates in `[-B, B]`. $\square$
+*Proof.* On `[0, B]^{m_0} \cap Z^{m_0}` (`(B + 1)^{m_0}` inputs), each linear form takes integer values in `[-HB, HB]` (`2HB + 1` possibilities). Since `B >= 1` and `B^\Delta >= (2H + 1)^{r_0}`, we have `2HB + 1 <= (2H + 1)B` and therefore
+$$(2HB + 1)^{r_0} \le (2H + 1)^{r_0} B^{r_0} \le B^{\Delta + r_0} = B^{m_0} < (B + 1)^{m_0}.$$
+By the pigeonhole principle, two distinct inputs give the same output; their difference is nonzero with coordinates in `[-B, B]`. $\square$
 
 ### Lemma 2 (Elimination Bound, eq. (44))
 Let `F in Z[Z, W]` be irreducible over `Q` of total degree and `W`-degree `k`, with constant nonzero `W`-leading coefficient and `||F||_1 <= H`. Let `P in Z[Z, W]` have `W`-degree `e <= N`, `||P||_1 <= C`, and `F \nmid P`. Then `P(Z, W) != 0` at every zero `(Z, W)` of `F` with
@@ -60,3 +60,23 @@ Now let `(Z, W) = (X, Y)` be a positive integer zero of `F` with `W <= A Z` (`A 
    gives `s log_2 Z - (c_0 + 3N) > gamma N log_2 Z` for all `log_2 Z >= b_0`, i.e. `g^N >= Z^{\gamma N}` and hence
    $$g = \gcd(X, Y) \ge X^\gamma.$$
 Writing `u/v = X/Y` in lowest terms, `v = Y/g <= 2 X / X^\gamma = 2 X^{1 - \gamma}`, which is eq. (55). $\square$
+
+---
+
+## 4. Standalone Regeneration Script (`regenerate_theorem_g_k7.sh`) and Threshold vs. Range Convention
+
+To make the `< 2^65536` searches and matrix-chain certificates behind **Theorem G** independently regenerable in a single command (starting with `k = 7` or fast single-ratio / `k = 5` checks), the package provides [`regenerate_theorem_g_k7.sh`](./regenerate_theorem_g_k7.sh):
+
+| Invocation | Scope Regenerated | Measured Timing | Notes |
+|---|---|---|---|
+| `./regenerate_theorem_g_k7.sh --k5 --strict-sha` | All 6 eq. (54) checks + all 7 $k=5$ (`E = 16,800,000`) matrix pairs & chains | **204 s** (1 core) | 14/14 binary SHA-256 hashes match `logs/large-matrices.sha256` |
+| `./regenerate_theorem_g_k7.sh --one 5 6 --strict-sha` | All 6 eq. (54) checks + both $k=7$ `< 2^65536` searches (`medium`, `medium_alt`, all 22 ratios) + $k=7$ `6/5` pair & chain (`E = 151,000,000`) | **422 s** (39 s searches + 383 s `6/5` pair/chain) | Exact `medium`/`medium_alt` log match; `6/5` hashes match `logs/large-matrices.sha256` |
+| `./regenerate_theorem_g_k7.sh -j 4` | Full $k=7$ suite (`medium`, `medium_alt`, all 22 pairs & chains at `E = 151,000,000`, `forms.py`, `path.py`) | **~2.3 h** (1 core) / **~35 min** (`-j 4`) | Pass `--include-outer` to also rerun `outer` / `outer_alt`; pass `--strict-sha` to enforce exact `logs/large-matrices.sha256` equality |
+
+### Exact Distinction Between $b_0$ Thresholds and Final Theorem G Exclusion Ranges
+
+In §8.3 and eq. (54), $b_0$ denotes the lower bound on $\log_2 X$ ($X \ge 2^{b_0}$) passed to the gcd-grid inequality (`1 + h N + k c_0 < b_0` and `(s - gamma N) b_0 > c_0 + 3 N`), whereas the final Theorem G exclusion bound applies up to the matrix-chain termination exponent $E \cdot \log_2 \varphi_{\min}$ (covering starts up to $n \le 2^R$):
+
+- **$k = 5$ (quintic, all 7 ratios):** eq. (54) uses $b_0 = 2{,}000{,}000$, and the matrix chains (`E = 16,800,000`) close everything from $n \ge 2^{b_0}$ down to $2^{65536}$, giving **Theorem G range $n \le 2^{20{,}800{,}000}$**.
+- **$k = 7$ (septic, all 22 ratios):** eq. (54) uses $b_0 = 133{,}000{,}000$, and the matrix chains (`E = 151,000,000`) close everything from $n \ge 2^{b_0}$ down to $2^{65536}$, giving **Theorem G range $n \le 2^{176{,}000{,}000}$**.
+
