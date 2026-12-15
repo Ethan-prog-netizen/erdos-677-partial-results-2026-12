@@ -1,16 +1,16 @@
 {
-  "title": "Erdős Problem #677 — Partial Results Release v1.2.1: Theorem G Finite Exclusions (k = 5, 7) and Verification Archive",
+  "title": "Erdős Problem #677 — Partial Results Release v1.3: Theorem G Finite Exclusions (k = 5, 7) and Exact Interval Partition",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "publication_date": "2026-12-14",
-  "version": "1.2.1",
+  "publication_date": "2026-12-15",
+  "version": "1.3",
   "creators": [
     {
       "name": "Cheung Wang, Ethan",
       "affiliation": "Independent Researcher"
     }
   ],
-  "description": "<p><strong>Scope: Verified partial results on Erdős Problem #677 (general problem remains OPEN).</strong></p><p>This Zenodo archival release (identical code, proofs, and PDF to <code>v1.2</code>) contains the 49-page manuscript (<code>ep677/Erdos_677_Partial_Results.pdf</code>), the standalone gcd-grid proof note (<code>ep677/THEOREM_G_GCD_GRID_NOTE.md</code>), the exact integer eq. (54) checker (<code>ep677/verify/verify_eq54_gcd_grid.py</code>), and the standalone regeneration script (<code>ep677/regenerate_theorem_g_k7.sh</code>) establishing <strong>Theorem G</strong>: unconditional exclusion of separated Erdős #677 collisions lcm(<em>m</em>+1,&hellip;,<em>m</em>+<em>k</em>) = lcm(<em>n</em>+1,&hellip;,<em>n</em>+<em>k</em>) (<em>m</em> &ge; <em>n</em> + <em>k</em>, unrestricted <em>m</em>) for <em>k</em> = 7 through <em>n</em> &le; 2<sup>176,000,000</sup> (eq. (54) bit threshold <em>b</em><sub>0</sub> = 133,000,000; matrix exponent <em>E</em> = 151,000,000) and for <em>k</em> = 5 through <em>n</em> &le; 2<sup>20,800,000</sup> (<em>b</em><sub>0</sub> = 2,000,000; <em>E</em> = 16,800,000).</p><p>The archive also documents Walls 1–3 (Theorems A–F, H), the Section 7 independent <em>k</em> = 5 nonic class-number-1 and FLINT/PARI real-period lattice audit, and 28 pure-<code>Init</code> Lean 4.14.0 theorems replayed by Lean4Lean.</p><p><strong>AI / Human Provenance:</strong> Human-directed research by Ethan Cheung Wang (@Ethan-prog-netizen) using Perplexity Computer / Astra 6.3 (initial manuscript, searches, and Lean proofs) and Gemini / Antigravity (standalone gcd-grid note, eq. (54) integer checker, <code>regenerate_theorem_g_k7.sh</code>, and independent audit runs).</p>",
+  "description": "<p><strong>Scope: Verified partial results on Erdős Problem #677 (general problem remains OPEN).</strong></p><p>Release <code>v1.3</code> updates the standalone Theorem G note (<code>ep677/THEOREM_G_GCD_GRID_NOTE.md</code>) with the exact tool-by-tool interval partition across 1 &le; <em>n</em> &le; 2<sup>176,000,000</sup> (<em>k</em> = 7) and 1 &le; <em>n</em> &le; 2<sup>20,800,000</sup> (<em>k</em> = 5), pairing Theorem C (<code>strip</code>/<code>rows</code>, <em>x</em> &lt; 2<sup>43</sup>), <code>medium</code>/<code>medium_alt</code> and <code>outer</code>/<code>outer_alt</code> (<em>X</em> &lt; 2<sup>65,536</sup>), positive unimodular matrix chains (<code>chain.cpp</code>/<code>path.py</code> on [65,536, 133,000,000] and [65,536, 15,000,000]), and exact linear forms (<code>forms.py</code>/<code>path.py</code>) with the §6 eq. (54) gcd-grid bounds (<code>ep677/verify/verify_eq54_gcd_grid.py</code>) and standalone regenerator (<code>ep677/regenerate_theorem_g_k7.sh</code>).</p><p>The archive also contains the 49-page manuscript (<code>ep677/Erdos_677_Partial_Results.pdf</code>), Walls 1–3 (Theorems A–F, H), the Section 7 independent <em>k</em> = 5 nonic class-number-1 and FLINT/PARI real-period lattice audit, and 28 pure-<code>Init</code> Lean 4.14.0 theorems replayed by Lean4Lean.</p><p><strong>AI / Human Provenance:</strong> Human-directed research by Ethan Cheung Wang (@Ethan-prog-netizen) using Perplexity Computer / Astra 6.3 (initial manuscript, searches, and Lean proofs) and Gemini / Antigravity (standalone gcd-grid note, eq. (54) integer checker, <code>regenerate_theorem_g_k7.sh</code>, exact tool-by-tool Theorem G partition, and independent audit runs).</p>",
   "access_right": "open",
   "license": "CC-BY-4.0",
   "keywords": [

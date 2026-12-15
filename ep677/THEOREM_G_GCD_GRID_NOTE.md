@@ -73,10 +73,27 @@ To make the `< 2^65536` searches and matrix-chain certificates behind **Theorem 
 | `./regenerate_theorem_g_k7.sh --one 5 6 --strict-sha` | All 6 eq. (54) checks + both $k=7$ `< 2^65536` searches (`medium`, `medium_alt`, all 22 ratios) + $k=7$ `6/5` pair & chain (`E = 151,000,000`) | **422 s** (39 s searches + 383 s `6/5` pair/chain) | Exact `medium`/`medium_alt` log match; `6/5` hashes match `logs/large-matrices.sha256` |
 | `./regenerate_theorem_g_k7.sh -j 4` | Full $k=7$ suite (`medium`, `medium_alt`, all 22 pairs & chains at `E = 151,000,000`, `forms.py`, `path.py`) | **~2.3 h** (1 core) / **~35 min** (`-j 4`) | Pass `--include-outer` to also rerun `outer` / `outer_alt`; pass `--strict-sha` to enforce exact `logs/large-matrices.sha256` equality |
 
-### Exact Distinction Between $b_0$ Thresholds and Final Theorem G Exclusion Ranges
+### Exact Interval Partition and $b_0$ Thresholds vs.\ Final Theorem G Exclusion Ranges
 
-In §8.3 and eq. (54), $b_0$ denotes the lower bound on $\log_2 X$ ($X \ge 2^{b_0}$) passed to the gcd-grid inequality (`1 + h N + k c_0 < b_0` and `(s - gamma N) b_0 > c_0 + 3 N`), whereas the final Theorem G exclusion bound applies up to the matrix-chain termination exponent $E \cdot \log_2 \varphi_{\min}$ (covering starts up to $n \le 2^R$):
+Write $x = 2n + k + 1$ and $X = x/2 = n + (k+1)/2$ (so $X = n+3$ at $k=5$ and $X = n+4$ at $k=7$). In §8.3 and eq. (54), $b_0$ denotes the lower threshold on $\log_2 X$ ($X \ge 2^{b_0}$) at which the gcd-grid inequality (`1 + h N + k c_0 < b_0` and `(s - gamma N) b_0 > c_0 + 3 N`) guarantees $g = \gcd(X, Y) \ge X^\gamma$ and hence $v < 2 X^{1-\gamma}$. Different tools close consecutive, overlapping bit intervals from $n = 1$ up to the final Theorem G endpoint ($n \le 2^{20{,}800{,}000}$ at $k=5$; $n \le 2^{176{,}000{,}000}$ at $k=7$):
 
-- **$k = 5$ (quintic, all 7 ratios):** eq. (54) uses $b_0 = 2{,}000{,}000$, and the matrix chains (`E = 16,800,000`) close everything from $n \ge 2^{b_0}$ down to $2^{65536}$, giving **Theorem G range $n \le 2^{20{,}800{,}000}$**.
-- **$k = 7$ (septic, all 22 ratios):** eq. (54) uses $b_0 = 133{,}000{,}000$, and the matrix chains (`E = 151,000,000`) close everything from $n \ge 2^{b_0}$ down to $2^{65536}$, giving **Theorem G range $n \le 2^{176{,}000{,}000}$**.
+#### Length $k = 5$ (quintic, all $7$ ratios, final exclusion $n \le 2^{20{,}800{,}000}$)
+| Interval covered | Tool / certificate | Eq. (54) gcd-grid input | Role in Theorem G |
+|---|---|---|---|
+| $x < 2^{43}$ ($X < 2^{42}$) | Theorem C (`verify/strip.cpp`, `verify/rows.cpp`) | None needed | Direct modular strip elimination |
+| $2^{43} \le x < 2^{65{,}537}$ ($2^{42} \le X < 2^{65{,}536}$) | `verify/outer.cpp`, `verify/outer_alt.cpp` (§6.2, eqs. (52)--(53)) | None needed | Direct convergent-box & inverse-dyad search |
+| $65{,}536 \le \lfloor\log_2 X\rfloor \le 1{,}999{,}999$ | 81-factor matrix chains `verify/chain.cpp`, `verify/path.py` ($E = 16{,}800{,}000$, eq. (58)) | Row 1 ($b_0 = 65{,}536$, $\gamma = 0.15$) | Intermediate positive unimodular matrix prefixes |
+| $2{,}000{,}000 \le \lfloor\log_2 X\rfloor \le 15{,}000{,}000$ | 81-factor matrix chains `verify/chain.cpp`, `verify/path.py` ($E = 16{,}800{,}000$, eq. (58)) | Row 2 ($b_0 = 2{,}000{,}000$, $\gamma = 0.195$) | Intermediate positive unimodular matrix prefixes |
+| $15{,}000{,}000 \le \log_2 X < 20{,}800{,}001$ (covers all $n \le 2^{20{,}800{,}000}$) | Two exact integer linear forms `verify/seven.cpp` (`-DQUINTIC`), `verify/forms.py`, `verify/path.py` ($E = 16{,}800{,}000$, $b_1 = 15{,}000{,}000$, $b_2 = 20{,}800{,}000$, eqs. (56)--(57)) | Row 2 ($b_0 = 2{,}000{,}000$, $\gamma = 0.195$, valid for all $\log_2 X \ge 2{,}000{,}000$) | Closes the final top range up to $n \le 2^{20{,}800{,}000}$ |
+
+#### Length $k = 7$ (septic, all $22$ ratios, final exclusion $n \le 2^{176{,}000{,}000}$)
+| Interval covered | Tool / certificate | Eq. (54) gcd-grid input | Role in Theorem G |
+|---|---|---|---|
+| $x < 2^{43}$ ($X < 2^{42}$) | Theorem C (`verify/strip.cpp`, `verify/rows.cpp`) | None needed | Direct modular strip elimination |
+| $2^{42} \le X < 2^{65{,}536}$ ($2^{43} \le x < 2^{65{,}537}$) | `verify/medium.cpp`, `verify/medium_alt.cpp` (§6.2, eqs. (52)--(53)) | None needed | Direct convergent-box & inverse-dyad search |
+| $65{,}536 \le \lfloor\log_2 X\rfloor \le 499{,}999$ | 109-factor matrix chains `verify/chain.cpp`, `verify/path.py` ($E = 151{,}000{,}000$, eq. (58)) | Row 3 ($b_0 = 65{,}536$, $\gamma = 0.06$) | Intermediate positive unimodular matrix prefixes |
+| $500{,}000 \le \lfloor\log_2 X\rfloor \le 133{,}000{,}000$ | 109-factor matrix chains `verify/chain.cpp`, `verify/path.py` ($E = 151{,}000{,}000$, eq. (58)) | Row 4 ($b_0 = 500{,}000$, $\gamma = 0.12$) | Intermediate positive unimodular matrix prefixes |
+| $133{,}000{,}000 \le \log_2 X < 176{,}000{,}001$ (covers all $n \le 2^{176{,}000{,}000}$) | Two exact integer linear forms `verify/seven.cpp`, `verify/forms.py`, `verify/path.py` ($E = 151{,}000{,}000$, $b_1 = 133{,}000{,}000$, $b_2 = 176{,}000{,}000$, eqs. (56)--(57)) | Row 5 ($b_0 = 133{,}000{,}000$, $\gamma = 0.1421$, valid for all $\log_2 X \ge 133{,}000{,}000$) | Closes the final top range up to $n \le 2^{176{,}000{,}000}$ |
+
+Because adjacent intervals overlap at every boundary ($2^{42}$, $2^{65{,}536}$, $2^{2{,}000{,}000}$ / $2^{500{,}000}$, and $b_1$), there is no gap anywhere in $1 \le n \le 2^{20{,}800{,}000}$ ($k=5$) or $1 \le n \le 2^{176{,}000{,}000}$ ($k=7$).
 
