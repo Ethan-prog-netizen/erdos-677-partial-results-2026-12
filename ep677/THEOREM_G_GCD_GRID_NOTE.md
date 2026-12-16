@@ -61,6 +61,26 @@ Now let `(Z, W) = (X, Y)` be a positive integer zero of `F` with `W <= A Z` (`A 
    $$g = \gcd(X, Y) \ge X^\gamma.$$
 Writing `u/v = X/Y` in lowest terms, `v = Y/g <= 2 X / X^\gamma = 2 X^{1 - \gamma}`, which is eq. (55). $\square$
 
+### 3.1 Hand-Worked Example of Eqs. (45)–(47) at Row 1 ($k = 5, b_0 = 65{,}536, \gamma = 0.15$)
+
+Every constant in the proof above can be checked by hand at Row 1 ($k = 5, \ell = 1, N = 100, s = 16, b_0 = 65{,}536, \gamma = 0.15$):
+
+1. **Polynomial norm $H$:** $F_5(T) = T(T^2-1)(T^2-4) = T^5 - 5T^3 + 4T$ has $\|F_5\|_1 = 1 + 5 + 4 = 10$. For any reduced quintic ratio $b/a$ ($a, b \mid M_5/5 = 12$, $\gcd(a,b)=1$), $a + b \le 1 + 12 = 13$, so
+   $$H = \|a F_5(W) - b F_5(Z)\|_1 \le 13 \cdot 10 = 130 < 2^8 \quad (h = 8), \qquad 2H + 1 \le 261 < 2^9 = 2^{h+1}.$$
+2. **Exact box-count dimensions (eq. (45)):**
+   $$m_0 = 100^2 - \binom{100}{2} - \binom{20}{2} = 10{,}000 - 4{,}950 - 190 = 4{,}860,$$
+   $$r_0 = \binom{100}{2} - \binom{15}{2} = 4{,}950 - 105 = 4{,}845,$$
+   $$\Delta = m_0 - r_0 = 4{,}860 - 4{,}845 = 15 \quad \Bigl(= 1\cdot 100 - 0 - 5\cdot 16 - \tfrac{5\cdot 2}{2}\Bigr).$$
+3. **Siegel height $B$ (Lemma 1):** $(h+1) r_0 / \Delta = 9 \cdot 4{,}845 / 15 = 9 \cdot 323 = 2{,}907$ (exact integer), so $d_0 = 2{,}907$ and $B = 2^{2{,}907}$ satisfies $B^{15} = 2^{43{,}605} = (2^9)^{4{,}845} > 261^{4{,}845} \ge (2H+1)^{r_0}$. Thus a nonzero $T$ exists with $\|T\|_\infty \le 2^{2{,}907}$.
+4. **Norm of $P$ (eq. (46)):** $C = N^2 B H = 10{,}000 \cdot 2^{2{,}907} \cdot H$. Since $10{,}000 < 2^{14}$ ($\lfloor \log_2 10{,}000\rfloor + 1 = 14$) and $H < 2^8$,
+   $$C < 2^{2{,}907 + 8 + 14} = 2^{2{,}929} \qquad (c_0 = 2{,}929).$$
+5. **Nonvanishing $P(X, Y) \neq 0$ (eq. (44) / first inequality of eq. (54)):**
+   $$1 + H^N C^k = 1 + H^{100} C^5 < 2^{1 + 8\cdot 100 + 5\cdot 2{,}929} = 2^{15{,}446} < 2^{65{,}536} \le X \qquad (\text{margin } 50{,}090\text{ bits}).$$
+   Hence $P(X, Y) \neq 0$ by Lemma 2.
+6. **GCD lower bound $g \ge X^{0.15}$ (eq. (47) / second inequality of eq. (54)):** Since $Y \le A X$ with $A = 2 < 2^3$, we have $C A^{100} < 2^{2{,}929 + 300} = 2^{3{,}229}$ (and even $2^{3{,}029}$ with $A = 2$). From $(X/g)^{100} \le |P(X, Y)| \le C (A X)^{84}$ we get $g^{100} \ge X^{16} / (C A^{100})$. For every $\log_2 X \ge b_0 = 65{,}536$,
+   $$(s - \gamma N)\log_2 X = (16 - 0.15\cdot 100)\log_2 X = \log_2 X \ge 65{,}536 > 3{,}229 = c_0 + 3N \qquad (\text{margin } 62{,}307\text{ bits}),$$
+   so $16\log_2 X - (c_0 + 3N) > 15\log_2 X$, i.e.\ $g^{100} > X^{15}$ and therefore $g = \gcd(X, Y) \ge X^{0.15}$. $\square$
+
 ---
 
 ## 4. Standalone Regeneration Script (`regenerate_theorem_g_k7.sh`) and Threshold vs. Range Convention
@@ -75,7 +95,7 @@ To make the `< 2^65536` searches and matrix-chain certificates behind **Theorem 
 
 ### Exact Interval Partition and $b_0$ Thresholds vs.\ Final Theorem G Exclusion Ranges
 
-Write $x = 2n + k + 1$ and $X = x/2 = n + (k+1)/2$ (so $X = n+3$ at $k=5$ and $X = n+4$ at $k=7$). In §8.3 and eq. (54), $b_0$ denotes the lower threshold on $\log_2 X$ ($X \ge 2^{b_0}$) at which the gcd-grid inequality (`1 + h N + k c_0 < b_0` and `(s - gamma N) b_0 > c_0 + 3 N`) guarantees $g = \gcd(X, Y) \ge X^\gamma$ and hence $v < 2 X^{1-\gamma}$. Different tools close consecutive, overlapping bit intervals from $n = 1$ up to the final Theorem G endpoint ($n \le 2^{20{,}800{,}000}$ at $k=5$; $n \le 2^{176{,}000{,}000}$ at $k=7$):
+Write $x = 2n + k + 1$ and $X = x/2 = n + (k+1)/2$ (so $X = n+3$ at $k=5$ and $X = n+4$ at $k=7$). In §8.3 and eq. (54), $b_0$ denotes the lower threshold on $\log_2 X$ ($X \ge 2^{b_0}$) at which the gcd-grid inequality (`1 + h N + k c_0 < b_0` and `(s - gamma N) b_0 > c_0 + 3 N`) guarantees $g = \gcd(X, Y) \ge X^\gamma$ and hence $v < 2 X^{1-\gamma}$. Different tools close consecutive bit intervals that abut cleanly (overlapping only at the integer boundary $b_1$) from $n = 1$ up to the final Theorem G endpoint ($n \le 2^{20{,}800{,}000}$ at $k=5$; $n \le 2^{176{,}000{,}000}$ at $k=7$):
 
 #### Length $k = 5$ (quintic, all $7$ ratios, final exclusion $n \le 2^{20{,}800{,}000}$)
 | Interval covered | Tool / certificate | Eq. (54) gcd-grid input | Role in Theorem G |
@@ -95,5 +115,5 @@ Write $x = 2n + k + 1$ and $X = x/2 = n + (k+1)/2$ (so $X = n+3$ at $k=5$ and $X
 | $500{,}000 \le \lfloor\log_2 X\rfloor \le 133{,}000{,}000$ | 109-factor matrix chains `verify/chain.cpp`, `verify/path.py` ($E = 151{,}000{,}000$, eq. (58)) | Row 4 ($b_0 = 500{,}000$, $\gamma = 0.12$) | Intermediate positive unimodular matrix prefixes |
 | $133{,}000{,}000 \le \log_2 X < 176{,}000{,}001$ (covers all $n \le 2^{176{,}000{,}000}$) | Two exact integer linear forms `verify/seven.cpp`, `verify/forms.py`, `verify/path.py` ($E = 151{,}000{,}000$, $b_1 = 133{,}000{,}000$, $b_2 = 176{,}000{,}000$, eqs. (56)--(57)) | Row 5 ($b_0 = 133{,}000{,}000$, $\gamma = 0.1421$, valid for all $\log_2 X \ge 133{,}000{,}000$) | Closes the final top range up to $n \le 2^{176{,}000{,}000}$ |
 
-Because adjacent intervals overlap at every boundary ($2^{42}$, $2^{65{,}536}$, $2^{2{,}000{,}000}$ / $2^{500{,}000}$, and $b_1$), there is no gap anywhere in $1 \le n \le 2^{20{,}800{,}000}$ ($k=5$) or $1 \le n \le 2^{176{,}000{,}000}$ ($k=7$).
+Because adjacent intervals abut cleanly at $2^{42}$, $2^{65{,}536}$, and $2^{2{,}000{,}000}$ / $2^{500{,}000}$ and overlap at $b_1$, they tile $1 \le n \le 2^{20{,}800{,}000}$ ($k=5$) and $1 \le n \le 2^{176{,}000{,}000}$ ($k=7$) with zero gap.
 
